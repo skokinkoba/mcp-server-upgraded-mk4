@@ -55,7 +55,8 @@
       "Bash(cmd /c:*)",
       "Bash(npm test)",
       "Bash(start http://localhost:8888)",
-      "Bash(timeout:*)"
+      "Bash(timeout:*)",
+      "Read(//c/Users/User/Downloads/**)"
     ],
     "deny": [],
     "ask": []

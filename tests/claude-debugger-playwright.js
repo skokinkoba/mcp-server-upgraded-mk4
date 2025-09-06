@@ -473,8 +473,8 @@ class ClaudePlaywrightDebugger {
 
 // Run the enhanced debugger
 if (require.main === module) {
-    const debugger = new ClaudePlaywrightDebugger();
-    debugger.startDebugging().catch(console.error);
+    const debuggerInstance = new ClaudePlaywrightDebugger();
+    debuggerInstance.startDebugging().catch(console.error);
 }
 
 module.exports = { ClaudePlaywrightDebugger };
