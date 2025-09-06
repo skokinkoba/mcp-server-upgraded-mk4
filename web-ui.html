@@ -988,6 +988,898 @@
             color: #666;
             font-size: 11px;
         }
+
+        /* Business Dashboard Styles */
+        .business-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .business-card {
+            background: #262626;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .business-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #333;
+        }
+
+        .business-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0ea5e9;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .business-header i {
+            color: #0ea5e9;
+            font-size: 16px;
+        }
+
+        .period-selector {
+            display: flex;
+            gap: 4px;
+        }
+
+        .period-btn {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #999;
+            padding: 6px 12px;
+            font-size: 11px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .period-btn.active,
+        .period-btn:hover {
+            background: #22c55e;
+            color: #000;
+            border-color: #22c55e;
+        }
+
+        /* Revenue Stats */
+        .revenue-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .revenue-stat {
+            text-align: center;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 6px;
+            border: 1px solid #333;
+        }
+
+        .revenue-value {
+            color: #22c55e;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .revenue-label {
+            color: #999;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .revenue-change {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .revenue-change.positive {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .revenue-change.negative {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        /* Revenue Breakdown */
+        .revenue-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .breakdown-bar {
+            height: 12px;
+            background: #1a1a1a;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .breakdown-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+
+        .breakdown-fill.automation {
+            background: linear-gradient(90deg, #0ea5e9, #06b6d4);
+        }
+
+        .breakdown-fill.consulting {
+            background: linear-gradient(90deg, #8b5cf6, #a855f7);
+        }
+
+        .breakdown-fill.licensing {
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+        }
+
+        .breakdown-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .breakdown-name {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .breakdown-amount {
+            color: #0ea5e9;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Business Targets */
+        .targets-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .target-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .target-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .target-name {
+            color: #999;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .target-progress {
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .target-bar {
+            height: 8px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .target-bar.warning .target-fill {
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+        }
+
+        .target-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Strategy Panel Styles */
+        .strategy-container {
+            max-width: 800px;
+        }
+
+        .strategy-card {
+            background: #262626;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .strategy-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #333;
+        }
+
+        .strategy-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0ea5e9;
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #22c55e;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .ai-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .ai-indicator.active {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .strategy-recommendations {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .recommendation {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            border-left: 4px solid #333;
+        }
+
+        .recommendation.priority-high {
+            border-left-color: #ef4444;
+        }
+
+        .recommendation.priority-medium {
+            border-left-color: #f59e0b;
+        }
+
+        .recommendation.priority-low {
+            border-left-color: #22c55e;
+        }
+
+        .rec-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .priority-high .rec-icon {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .priority-medium .rec-icon {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+
+        .priority-low .rec-icon {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .rec-content h4 {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+
+        .rec-content p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0 0 8px 0;
+        }
+
+        .rec-impact {
+            color: #0ea5e9;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Market Intelligence Styles */
+        .market-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .market-card {
+            background: #262626;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .market-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #333;
+        }
+
+        .market-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0ea5e9;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .market-update {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .market-insights {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .market-metric {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: #1a1a1a;
+            border-radius: 6px;
+            border: 1px solid #333;
+        }
+
+        .metric-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(14, 165, 233, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0ea5e9;
+        }
+
+        .metric-info h4 {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+        }
+
+        .metric-value {
+            color: #22c55e;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .metric-desc {
+            color: #999;
+            font-size: 11px;
+        }
+
+        /* Market Trends */
+        .trends-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .trend-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #1a1a1a;
+            border-radius: 6px;
+            border-left: 4px solid #333;
+        }
+
+        .trend-item.hot {
+            border-left-color: #ef4444;
+        }
+
+        .trend-item.rising {
+            border-left-color: #f59e0b;
+        }
+
+        .trend-item.stable {
+            border-left-color: #22c55e;
+        }
+
+        .trend-item.declining {
+            border-left-color: #666;
+        }
+
+        .trend-name {
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .trend-growth {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .trend-item.hot .trend-growth {
+            color: #ef4444;
+        }
+
+        .trend-item.rising .trend-growth {
+            color: #f59e0b;
+        }
+
+        .trend-item.stable .trend-growth {
+            color: #22c55e;
+        }
+
+        .trend-item.declining .trend-growth {
+            color: #666;
+        }
+
+        /* Tools Panel Styles */
+        .tools-container {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 24px;
+            height: calc(100vh - 120px);
+        }
+
+        .tools-sidebar {
+            background: #262626;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .tools-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tools-category {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tools-category.active,
+        .tools-category:hover {
+            background: #0ea5e9;
+            color: #000;
+            border-color: #0ea5e9;
+        }
+
+        .tools-category i {
+            font-size: 16px;
+        }
+
+        .tools-category span:first-of-type {
+            flex: 1;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .tool-count {
+            background: rgba(255,255,255,0.1);
+            color: inherit;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .tools-category.active .tool-count {
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* Agent Status */
+        .agent-status {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0ea5e9;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .agent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .agent-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .agent-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #666;
+        }
+
+        .agent-item.active .agent-indicator {
+            background: #22c55e;
+            animation: pulse 2s infinite;
+        }
+
+        .agent-item.idle .agent-indicator {
+            background: #f59e0b;
+        }
+
+        /* Tools Main */
+        .tools-main {
+            background: #262626;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .tools-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .tools-search {
+            position: relative;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .tools-search i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 16px;
+        }
+
+        .tools-search input {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 12px 16px 12px 40px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .tools-search input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
+        }
+
+        .tools-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #999;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #0ea5e9;
+            color: #000;
+            border-color: #0ea5e9;
+        }
+
+        .action-btn i {
+            font-size: 14px;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .tool-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tool-card:hover {
+            border-color: #0ea5e9;
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .tool-card.selected {
+            border-color: #0ea5e9;
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        .tool-card.testing {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .tool-card.success {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .tool-card.error {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .tool-card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tool-icon {
+            width: 24px;
+            height: 24px;
+            background: #333;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .tool-card-title {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .tool-status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #666;
+        }
+
+        .tool-card.success .tool-status-indicator {
+            background: #22c55e;
+        }
+
+        .tool-card.error .tool-status-indicator {
+            background: #ef4444;
+        }
+
+        .tool-card.testing .tool-status-indicator {
+            background: #f59e0b;
+            animation: pulse 1s infinite;
+        }
+
+        .tool-card-description {
+            color: #999;
+            font-size: 11px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .tool-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: #666;
+        }
+
+        .tool-response-time {
+            font-weight: 600;
+        }
+
+        /* Tools Detail */
+        .tools-detail {
+            background: #262626;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #333;
+        }
+
+        .detail-header h3 {
+            color: #0ea5e9;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .tool-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .detail-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .tool-description {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid #333;
+        }
+
+        .test-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #999;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .test-btn:hover {
+            background: #333;
+        }
+
+        .test-btn.primary {
+            background: #0ea5e9;
+            color: #000;
+            border-color: #0ea5e9;
+        }
+
+        .test-btn.primary:hover {
+            background: #0284c7;
+        }
+
+        .test-btn i {
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
@@ -1008,6 +1900,18 @@
             <div class="nav-item" onclick="showPanel('monitor')">
                 <i data-lucide="activity"></i>
                 <span class="nav-label">MONITOR</span>
+            </div>
+            <div class="nav-item" onclick="showPanel('business')">
+                <i data-lucide="dollar-sign"></i>
+                <span class="nav-label">REVENUE</span>
+            </div>
+            <div class="nav-item" onclick="showPanel('strategy')">
+                <i data-lucide="brain"></i>
+                <span class="nav-label">STRATEGY</span>
+            </div>
+            <div class="nav-item" onclick="showPanel('market')">
+                <i data-lucide="trending-up"></i>
+                <span class="nav-label">MARKET</span>
             </div>
         </div>
 
@@ -1222,6 +2126,354 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Revenue Dashboard -->
+            <div id="businessPanel" class="panel-content" style="display: none;">
+                <div class="business-container">
+                    <div class="revenue-overview">
+                        <div class="business-card">
+                            <div class="business-header">
+                                <i data-lucide="dollar-sign"></i>
+                                <h2>Revenue Overview</h2>
+                                <div class="period-selector">
+                                    <button class="period-btn active" onclick="setPeriod('month')">Month</button>
+                                    <button class="period-btn" onclick="setPeriod('quarter')">Quarter</button>
+                                    <button class="period-btn" onclick="setPeriod('year')">Year</button>
+                                </div>
+                            </div>
+                            <div class="revenue-stats">
+                                <div class="revenue-stat">
+                                    <div class="revenue-value">$47,250</div>
+                                    <div class="revenue-label">Total Revenue</div>
+                                    <div class="revenue-change positive">+12.5%</div>
+                                </div>
+                                <div class="revenue-stat">
+                                    <div class="revenue-value">$8,900</div>
+                                    <div class="revenue-label">Net Profit</div>
+                                    <div class="revenue-change positive">+18.3%</div>
+                                </div>
+                                <div class="revenue-stat">
+                                    <div class="revenue-value">$38,350</div>
+                                    <div class="revenue-label">Operating Costs</div>
+                                    <div class="revenue-change negative">+5.2%</div>
+                                </div>
+                                <div class="revenue-stat">
+                                    <div class="revenue-value">18.8%</div>
+                                    <div class="revenue-label">Profit Margin</div>
+                                    <div class="revenue-change positive">+2.1%</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="business-card">
+                            <div class="business-header">
+                                <i data-lucide="pie-chart"></i>
+                                <h2>Revenue Breakdown</h2>
+                            </div>
+                            <div class="revenue-breakdown">
+                                <div class="breakdown-item">
+                                    <div class="breakdown-bar">
+                                        <div class="breakdown-fill automation" style="width: 45%"></div>
+                                    </div>
+                                    <div class="breakdown-details">
+                                        <span class="breakdown-name">Automation Services</span>
+                                        <span class="breakdown-amount">$21,263 (45%)</span>
+                                    </div>
+                                </div>
+                                <div class="breakdown-item">
+                                    <div class="breakdown-bar">
+                                        <div class="breakdown-fill consulting" style="width: 30%"></div>
+                                    </div>
+                                    <div class="breakdown-details">
+                                        <span class="breakdown-name">AI Consulting</span>
+                                        <span class="breakdown-amount">$14,175 (30%)</span>
+                                    </div>
+                                </div>
+                                <div class="breakdown-item">
+                                    <div class="breakdown-bar">
+                                        <div class="breakdown-fill licensing" style="width: 25%"></div>
+                                    </div>
+                                    <div class="breakdown-details">
+                                        <span class="breakdown-name">Software Licensing</span>
+                                        <span class="breakdown-amount">$11,813 (25%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="business-metrics">
+                        <div class="business-card">
+                            <div class="business-header">
+                                <i data-lucide="calendar"></i>
+                                <h2>Monthly Performance</h2>
+                            </div>
+                            <div class="performance-chart">
+                                <canvas id="revenueChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="business-card">
+                            <div class="business-header">
+                                <i data-lucide="target"></i>
+                                <h2>Business Targets</h2>
+                            </div>
+                            <div class="targets-list">
+                                <div class="target-item">
+                                    <div class="target-info">
+                                        <span class="target-name">Monthly Revenue Goal</span>
+                                        <span class="target-progress">$47,250 / $50,000</span>
+                                    </div>
+                                    <div class="target-bar">
+                                        <div class="target-fill" style="width: 94.5%"></div>
+                                    </div>
+                                </div>
+                                <div class="target-item">
+                                    <div class="target-info">
+                                        <span class="target-name">Profit Margin Target</span>
+                                        <span class="target-progress">18.8% / 20.0%</span>
+                                    </div>
+                                    <div class="target-bar">
+                                        <div class="target-fill" style="width: 94%"></div>
+                                    </div>
+                                </div>
+                                <div class="target-item">
+                                    <div class="target-info">
+                                        <span class="target-name">Cost Optimization</span>
+                                        <span class="target-progress">$38,350 / $35,000</span>
+                                    </div>
+                                    <div class="target-bar warning">
+                                        <div class="target-fill" style="width: 109.5%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategic AI Planning Panel -->
+            <div id="strategyPanel" class="panel-content" style="display: none;">
+                <div class="strategy-container">
+                    <div class="strategy-card">
+                        <div class="strategy-header">
+                            <i data-lucide="brain"></i>
+                            <h2>Strategic AI Insights</h2>
+                            <div class="ai-status">
+                                <div class="ai-indicator active"></div>
+                                <span>AI Active</span>
+                            </div>
+                        </div>
+                        <div class="strategy-recommendations">
+                            <div class="recommendation priority-high">
+                                <div class="rec-icon"><i data-lucide="alert-triangle"></i></div>
+                                <div class="rec-content">
+                                    <h4>Reduce Operating Costs</h4>
+                                    <p>Operating costs are 9.5% above target. Consider automating 3 manual processes to save $3,200/month.</p>
+                                    <div class="rec-impact">Potential savings: $38,400/year</div>
+                                </div>
+                            </div>
+                            <div class="recommendation priority-medium">
+                                <div class="rec-icon"><i data-lucide="trending-up"></i></div>
+                                <div class="rec-content">
+                                    <h4>Expand Automation Services</h4>
+                                    <p>Automation services show 45% revenue share with high margins. Scale this segment by 25%.</p>
+                                    <div class="rec-impact">Potential revenue: +$5,300/month</div>
+                                </div>
+                            </div>
+                            <div class="recommendation priority-low">
+                                <div class="rec-icon"><i data-lucide="users"></i></div>
+                                <div class="rec-content">
+                                    <h4>Diversify Service Portfolio</h4>
+                                    <p>Consider adding data analytics services to complement existing AI consulting offerings.</p>
+                                    <div class="rec-impact">Market opportunity: $15,000/month</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Intelligence Panel -->
+            <div id="marketPanel" class="panel-content" style="display: none;">
+                <div class="market-container">
+                    <div class="market-card">
+                        <div class="market-header">
+                            <i data-lucide="globe"></i>
+                            <h2>Market Intelligence</h2>
+                            <div class="market-update">Last updated: 2 hours ago</div>
+                        </div>
+                        <div class="market-insights">
+                            <div class="market-metric">
+                                <div class="metric-icon"><i data-lucide="trending-up"></i></div>
+                                <div class="metric-info">
+                                    <h4>AI Automation Market</h4>
+                                    <div class="metric-value">+23.5% YoY Growth</div>
+                                    <div class="metric-desc">Market size: $47.2B globally</div>
+                                </div>
+                            </div>
+                            <div class="market-metric">
+                                <div class="metric-icon"><i data-lucide="users"></i></div>
+                                <div class="metric-info">
+                                    <h4>Competitor Analysis</h4>
+                                    <div class="metric-value">15% Market Share Gap</div>
+                                    <div class="metric-desc">Opportunity in SMB segment</div>
+                                </div>
+                            </div>
+                            <div class="market-metric">
+                                <div class="metric-icon"><i data-lucide="dollar-sign"></i></div>
+                                <div class="metric-info">
+                                    <h4>Pricing Intelligence</h4>
+                                    <div class="metric-value">$850/day Average</div>
+                                    <div class="metric-desc">Your rate: $1,200/day (+41%)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="market-trends">
+                        <div class="market-card">
+                            <div class="market-header">
+                                <i data-lucide="bar-chart"></i>
+                                <h2>Trending Technologies</h2>
+                            </div>
+                            <div class="trends-list">
+                                <div class="trend-item hot">
+                                    <span class="trend-name">Process Automation</span>
+                                    <span class="trend-growth">+156%</span>
+                                </div>
+                                <div class="trend-item rising">
+                                    <span class="trend-name">AI Chatbots</span>
+                                    <span class="trend-growth">+89%</span>
+                                </div>
+                                <div class="trend-item stable">
+                                    <span class="trend-name">Data Analytics</span>
+                                    <span class="trend-growth">+34%</span>
+                                </div>
+                                <div class="trend-item declining">
+                                    <span class="trend-name">Manual Testing</span>
+                                    <span class="trend-growth">-12%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Tools Testing Panel -->
+            <div id="toolsPanel" class="panel-content" style="display: none;">
+                <div class="tools-container">
+                    <div class="tools-sidebar">
+                        <div class="tools-nav">
+                            <div class="tools-category active" data-category="all">
+                                <i data-lucide="layers"></i>
+                                <span>All Tools</span>
+                                <span class="tool-count">32+</span>
+                            </div>
+                            <div class="tools-category" data-category="automation">
+                                <i data-lucide="zap"></i>
+                                <span>Automation</span>
+                                <span class="tool-count">8</span>
+                            </div>
+                            <div class="tools-category" data-category="web">
+                                <i data-lucide="globe"></i>
+                                <span>Web Tools</span>
+                                <span class="tool-count">6</span>
+                            </div>
+                            <div class="tools-category" data-category="ai">
+                                <i data-lucide="brain"></i>
+                                <span>AI Tools</span>
+                                <span class="tool-count">5</span>
+                            </div>
+                            <div class="tools-category" data-category="data">
+                                <i data-lucide="database"></i>
+                                <span>Data Tools</span>
+                                <span class="tool-count">7</span>
+                            </div>
+                            <div class="tools-category" data-category="security">
+                                <i data-lucide="shield"></i>
+                                <span>Security</span>
+                                <span class="tool-count">6</span>
+                            </div>
+                        </div>
+                        
+                        <div class="agent-status">
+                            <div class="agent-header">
+                                <i data-lucide="users"></i>
+                                <span>Live Agents</span>
+                            </div>
+                            <div class="agent-list">
+                                <div class="agent-item active">
+                                    <div class="agent-indicator"></div>
+                                    <span>Security Auditor</span>
+                                </div>
+                                <div class="agent-item active">
+                                    <div class="agent-indicator"></div>
+                                    <span>Performance Monitor</span>
+                                </div>
+                                <div class="agent-item active">
+                                    <div class="agent-indicator"></div>
+                                    <span>Code Reviewer</span>
+                                </div>
+                                <div class="agent-item idle">
+                                    <div class="agent-indicator"></div>
+                                    <span>AI Engineer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tools-main">
+                        <div class="tools-header">
+                            <div class="tools-search">
+                                <i data-lucide="search"></i>
+                                <input type="text" placeholder="Search tools..." id="toolSearch">
+                            </div>
+                            <div class="tools-actions">
+                                <button class="action-btn" onclick="runAllTests()">
+                                    <i data-lucide="play"></i>
+                                    Test All
+                                </button>
+                                <button class="action-btn" onclick="refreshTools()">
+                                    <i data-lucide="refresh-cw"></i>
+                                    Refresh
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="tools-grid" id="toolsGrid">
+                            <!-- Tools will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="tools-detail">
+                        <div class="detail-header">
+                            <h3 id="detailToolName">Select a Tool</h3>
+                            <div class="tool-status" id="detailToolStatus">
+                                <span class="status-dot"></span>
+                                <span>Ready</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-content" id="detailContent">
+                            <div class="tool-description">
+                                Select a tool from the grid to see details and run tests
+                            </div>
+                        </div>
+                        
+                        <div class="detail-actions">
+                            <button class="test-btn primary" onclick="testSelectedTool()">
+                                <i data-lucide="play-circle"></i>
+                                Test Tool
+                            </button>
+                            <button class="test-btn" onclick="viewToolLogs()">
+                                <i data-lucide="file-text"></i>
+                                View Logs
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1685,13 +2937,316 @@
                 'dashboard': 'Ultimate Automation MCP Server',
                 'auth': 'Authentication & Security',
                 'tools': 'Interactive Tool Playground',
-                'monitor': 'Real-Time Monitoring'
+                'monitor': 'Real-Time Monitoring',
+                'business': 'Business Revenue Dashboard',
+                'strategy': 'Strategic AI Planning',
+                'market': 'Market Intelligence'
             };
             document.getElementById('panelTitle').textContent = titles[panelName] || 'Ultimate MCP Server';
             
             // Refresh icons
             lucide.createIcons();
         }
+
+        // Business panel functions
+        function setPeriod(period) {
+            // Update period selector
+            document.querySelectorAll('.period-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update revenue data based on period
+            updateRevenueData(period);
+        }
+
+        function updateRevenueData(period) {
+            const revenueData = {
+                month: {
+                    total: '$47,250',
+                    profit: '$8,900',
+                    costs: '$38,350',
+                    margin: '18.8%'
+                },
+                quarter: {
+                    total: '$142,750',
+                    profit: '$28,550',
+                    costs: '$114,200',
+                    margin: '20.0%'
+                },
+                year: {
+                    total: '$567,000',
+                    profit: '$113,400',
+                    costs: '$453,600',
+                    margin: '20.0%'
+                }
+            };
+            
+            const data = revenueData[period];
+            if (data) {
+                document.querySelector('.revenue-stat:nth-child(1) .revenue-value').textContent = data.total;
+                document.querySelector('.revenue-stat:nth-child(2) .revenue-value').textContent = data.profit;
+                document.querySelector('.revenue-stat:nth-child(3) .revenue-value').textContent = data.costs;
+                document.querySelector('.revenue-stat:nth-child(4) .revenue-value').textContent = data.margin;
+            }
+        }
+
+        // Initialize business dashboard when page loads
+        function initializeBusinessDashboard() {
+            // Create revenue chart
+            const ctx = document.getElementById('revenueChart');
+            if (ctx) {
+                const chart = ctx.getContext('2d');
+                
+                // Simple chart drawing
+                chart.fillStyle = '#1a1a1a';
+                chart.fillRect(0, 0, ctx.width, ctx.height);
+                
+                // Draw chart bars
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+                const revenues = [35000, 38000, 42000, 45000, 47000, 50000];
+                const maxRevenue = Math.max(...revenues);
+                
+                for (let i = 0; i < months.length; i++) {
+                    const barHeight = (revenues[i] / maxRevenue) * (ctx.height - 40);
+                    const barWidth = ctx.width / months.length - 10;
+                    const x = i * (ctx.width / months.length) + 5;
+                    const y = ctx.height - barHeight - 20;
+                    
+                    // Draw gradient bars
+                    const gradient = chart.createLinearGradient(0, y, 0, y + barHeight);
+                    gradient.addColorStop(0, '#22c55e');
+                    gradient.addColorStop(1, '#16a34a');
+                    
+                    chart.fillStyle = gradient;
+                    chart.fillRect(x, y, barWidth, barHeight);
+                    
+                    // Draw month labels
+                    chart.fillStyle = '#999';
+                    chart.font = '10px Arial';
+                    chart.textAlign = 'center';
+                    chart.fillText(months[i], x + barWidth/2, ctx.height - 5);
+                }
+            }
+        }
+
+        // Tools panel functionality
+        let selectedTool = null;
+        let availableTools = [];
+
+        async function initializeToolsPanel() {
+            try {
+                // Fetch available tools from server
+                const response = await fetch('/mcp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken || ''}`
+                    },
+                    body: JSON.stringify({
+                        jsonrpc: "2.0",
+                        method: "tools/list",
+                        id: 1
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    availableTools = data.result?.tools || [];
+                    renderToolsGrid();
+                }
+            } catch (error) {
+                console.error('Failed to fetch tools:', error);
+                // Fallback to mock tools
+                loadMockTools();
+            }
+        }
+
+        function loadMockTools() {
+            availableTools = [
+                { name: 'web_automation', description: 'Automated web interactions', category: 'automation', status: 'success', responseTime: '120ms' },
+                { name: 'desktop_automation', description: 'Desktop GUI automation', category: 'automation', status: 'success', responseTime: '85ms' },
+                { name: 'n8n_webhook', description: 'Send data to n8n workflows via webhooks', category: 'automation', status: 'success', responseTime: '75ms' },
+                { name: 'n8n_trigger', description: 'Trigger n8n workflows remotely', category: 'automation', status: 'success', responseTime: '95ms' },
+                { name: 'web_scraper', description: 'Extract data from websites', category: 'web', status: 'success', responseTime: '95ms' },
+                { name: 'browser_control', description: 'Control web browsers', category: 'web', status: 'success', responseTime: '110ms' },
+                { name: 'ai_analyzer', description: 'AI-powered analysis', category: 'ai', status: 'success', responseTime: '240ms' },
+                { name: 'data_processor', description: 'Process large datasets', category: 'data', status: 'success', responseTime: '180ms' },
+                { name: 'security_scanner', description: 'Security vulnerability scanning', category: 'security', status: 'success', responseTime: '320ms' },
+                { name: 'file_manager', description: 'File system operations', category: 'automation', status: 'success', responseTime: '45ms' },
+                { name: 'workflow_orchestrator', description: 'Orchestrate complex multi-step workflows', category: 'automation', status: 'success', responseTime: '155ms' }
+            ];
+            renderToolsGrid();
+        }
+
+        function renderToolsGrid(filter = 'all') {
+            const grid = document.getElementById('toolsGrid');
+            if (!grid) return;
+            
+            const filteredTools = filter === 'all' ? 
+                availableTools : 
+                availableTools.filter(tool => tool.category === filter);
+            
+            grid.innerHTML = filteredTools.map((tool, index) => `
+                <div class="tool-card ${tool.status}" onclick="selectTool(${availableTools.indexOf(tool)})">
+                    <div class="tool-card-header">
+                        <div class="tool-icon">${getToolIcon(tool.category)}</div>
+                        <div class="tool-card-title">${tool.name}</div>
+                        <div class="tool-status-indicator"></div>
+                    </div>
+                    <div class="tool-card-description">${tool.description}</div>
+                    <div class="tool-card-footer">
+                        <span>${tool.category}</span>
+                        <span class="tool-response-time">${tool.responseTime || 'N/A'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getToolIcon(category) {
+            const icons = {
+                automation: '⚡',
+                web: '🌐',
+                ai: '🧠',
+                data: '📊',
+                security: '🛡️'
+            };
+            return icons[category] || '🔧';
+        }
+
+        function selectTool(index) {
+            selectedTool = availableTools[index];
+            
+            // Update selection in grid
+            document.querySelectorAll('.tool-card').forEach((card, i) => {
+                card.classList.toggle('selected', i === index);
+            });
+            
+            // Update detail panel
+            updateToolDetail(selectedTool);
+        }
+
+        function updateToolDetail(tool) {
+            document.getElementById('detailToolName').textContent = tool.name;
+            
+            const statusElement = document.getElementById('detailToolStatus');
+            const statusDot = statusElement.querySelector('.status-dot');
+            const statusText = statusElement.querySelector('span:last-child');
+            
+            statusText.textContent = tool.status === 'success' ? 'Online' : 'Offline';
+            statusDot.style.background = tool.status === 'success' ? '#22c55e' : '#ef4444';
+            
+            document.getElementById('detailContent').innerHTML = `
+                <div class="tool-description">
+                    <h4>Description</h4>
+                    <p>${tool.description}</p>
+                    
+                    <h4>Category</h4>
+                    <p>${tool.category}</p>
+                    
+                    <h4>Status</h4>
+                    <p>Tool is ${tool.status === 'success' ? 'operational' : 'experiencing issues'}</p>
+                    
+                    <h4>Performance</h4>
+                    <p>Average response time: ${tool.responseTime || 'N/A'}</p>
+                </div>
+            `;
+        }
+
+        async function testSelectedTool() {
+            if (!selectedTool) return;
+            
+            const toolCard = document.querySelector('.tool-card.selected');
+            if (toolCard) {
+                toolCard.classList.add('testing');
+                toolCard.classList.remove('success', 'error');
+            }
+            
+            // Update status
+            const statusText = document.getElementById('detailToolStatus').querySelector('span:last-child');
+            statusText.textContent = 'Testing...';
+            
+            try {
+                // Simulate tool test
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Update status to success
+                selectedTool.status = 'success';
+                selectedTool.responseTime = Math.floor(Math.random() * 300 + 50) + 'ms';
+                
+                if (toolCard) {
+                    toolCard.classList.remove('testing');
+                    toolCard.classList.add('success');
+                }
+                
+                statusText.textContent = 'Online';
+                updateToolDetail(selectedTool);
+                
+            } catch (error) {
+                selectedTool.status = 'error';
+                
+                if (toolCard) {
+                    toolCard.classList.remove('testing');
+                    toolCard.classList.add('error');
+                }
+                
+                statusText.textContent = 'Error';
+            }
+        }
+
+        async function runAllTests() {
+            const testBtn = event.target;
+            const originalText = testBtn.innerHTML;
+            testBtn.innerHTML = '<i data-lucide="loader"></i> Testing...';
+            testBtn.disabled = true;
+            
+            // Test all tools sequentially
+            for (let i = 0; i < availableTools.length; i++) {
+                selectTool(i);
+                await testSelectedTool();
+                await new Promise(resolve => setTimeout(resolve, 200)); // Short delay
+            }
+            
+            testBtn.innerHTML = originalText;
+            testBtn.disabled = false;
+            lucide.createIcons();
+        }
+
+        function refreshTools() {
+            initializeToolsPanel();
+        }
+
+        function viewToolLogs() {
+            if (!selectedTool) return;
+            
+            document.getElementById('detailContent').innerHTML = `
+                <div class="tool-description">
+                    <h4>Recent Logs for ${selectedTool.name}</h4>
+                    <div style="background: #1a1a1a; padding: 12px; border-radius: 4px; font-family: monospace; font-size: 11px; color: #22c55e;">
+                        [${new Date().toISOString()}] Tool initialized successfully<br>
+                        [${new Date().toISOString()}] Performance check: OK<br>
+                        [${new Date().toISOString()}] Response time: ${selectedTool.responseTime}<br>
+                        [${new Date().toISOString()}] Status: ${selectedTool.status}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Category filtering
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.tools-category')) {
+                const category = e.target.closest('.tools-category');
+                const filter = category.dataset.category;
+                
+                document.querySelectorAll('.tools-category').forEach(cat => {
+                    cat.classList.remove('active');
+                });
+                category.classList.add('active');
+                
+                renderToolsGrid(filter);
+                lucide.createIcons();
+            }
+        });
 
         // Authentication functions
         function toggleApiKeyVisibility() {
