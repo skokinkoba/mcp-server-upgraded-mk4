@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "unified-mcp": {
+      "url": "http://192.168.0.194:3000/mcp",
+      "description": "ALL-IN-ONE MCP: Browser automation + Desktop control + Code analysis"
+    }
+  }
+}

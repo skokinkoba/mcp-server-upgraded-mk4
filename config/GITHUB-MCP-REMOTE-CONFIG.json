@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "github-remote": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "description": "🐙 GitHub repository management, issues, PRs, CI/CD workflows"
+    }
+  }
+}

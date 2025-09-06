@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "playwright-mcp": {
+      "url": "http://192.168.0.194:3000/mcp",
+      "description": "🎭 Browser automation, screenshots, web interaction"
+    },
+    "desktop-control-mcp": {
+      "url": "http://192.168.0.194:3001/mcp", 
+      "description": "💻 File system, processes, terminal commands"
+    },
+    "code-index-mcp": {
+      "url": "http://192.168.0.194:3002/mcp",
+      "description": "🔍 Code analysis, indexing, search"
+    }
+  }
+}

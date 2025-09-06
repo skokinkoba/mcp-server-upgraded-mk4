@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "playwright-remote": {
+      "url": "http://192.168.0.194:3000/mcp",
+      "description": "Browser automation with Playwright - navigate, screenshot, interact with web pages"
+    },
+    "desktop-control-remote": {
+      "url": "http://192.168.0.194:3001/mcp", 
+      "description": "Desktop control - file system, processes, terminal commands, search"
+    },
+    "code-index-remote": {
+      "url": "http://192.168.0.194:3002/mcp",
+      "description": "Code analysis - index, search, and analyze codebases"
+    }
+  }
+}

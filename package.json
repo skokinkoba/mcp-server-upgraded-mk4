@@ -1,0 +1,52 @@
+{
+  "name": "ultimate-mcp-server",
+  "version": "2.0.0",
+  "description": "The most powerful MCP server - combining 16+ specialized servers into one comprehensive automation platform",
+  "main": "ultimate-automation-mcp.py",
+  "scripts": {
+    "start": "python ultimate-automation-mcp.py",
+    "test": "node tests/debug-ultimate-mcp-playwright.js",
+    "test:multi-agent": "node tests/multi-agent-playwright-review.js",
+    "health": "curl http://localhost:8888/health",
+    "capabilities": "curl http://localhost:8888/api/capabilities"
+  },
+  "keywords": [
+    "mcp",
+    "automation",
+    "desktop-automation",
+    "web-automation",
+    "ai-powered",
+    "playwright-alternative",
+    "testing",
+    "security-scanning",
+    "memory-storage",
+    "scheduling"
+  ],
+  "author": "Ultimate MCP Team",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.55.0"
+  },
+  "devDependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "python": ">=3.8.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "local"
+  },
+  "bugs": {
+    "url": "local-issues"
+  },
+  "homepage": "http://localhost:8888",
+  "config": {
+    "server": {
+      "port": 8888,
+      "host": "0.0.0.0"
+    }
+  }
+}

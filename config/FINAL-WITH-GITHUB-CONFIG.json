@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "playwright-mcp": {
+      "url": "http://192.168.0.194:3000/mcp",
+      "description": "🎭 Browser automation, screenshots, web interaction"
+    },
+    "desktop-control-mcp": {
+      "url": "http://192.168.0.194:3001/mcp", 
+      "description": "💻 File system, processes, terminal commands"
+    },
+    "code-index-mcp": {
+      "url": "http://192.168.0.194:3002/mcp",
+      "description": "🔍 Code analysis, indexing, search"
+    },
+    "github-remote": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "description": "🐙 GitHub repository management, issues, PRs, CI/CD workflows"
+    },
+    "memory-mcp": {
+      "url": "http://192.168.0.194:8083/sse",
+      "description": "🧠 Memory management, coding preferences, knowledge storage"
+    },
+    "notion-mcp": {
+      "url": "http://192.168.0.194:8084/mcp",
+      "description": "📝 Notion integration, pages, databases, comments",
+      "headers": {
+        "Authorization": "Bearer test-auth-token"
+      }
+    },
+    "perplexity-mcp": {
+      "url": "http://192.168.0.194:8085/sse",
+      "description": "🔍 Perplexity AI web search, current information, news research"
+    }
+  }
+}

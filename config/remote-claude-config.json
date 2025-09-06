@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "playwright-remote": {
+      "url": "http://192.168.0.194:3000/mcp"
+    },
+    "playwright-remote-sse": {
+      "url": "http://192.168.0.194:3000/sse"
+    }
+  }
+}

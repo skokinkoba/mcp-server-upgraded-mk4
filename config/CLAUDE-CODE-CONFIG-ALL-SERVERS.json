@@ -1,0 +1,123 @@
+{
+  "mcpServers": {
+    "ultimate": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8888/mcp"
+      ]
+    },
+    "filesystem": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8081/mcp"
+      ]
+    },
+    "memory": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8082/mcp"
+      ]
+    },
+    "exa": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8083/mcp"
+      ]
+    },
+    "semgrep": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8084/mcp"
+      ]
+    },
+    "playwright": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8085/mcp"
+      ]
+    },
+    "redis": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8086/mcp"
+      ]
+    },
+    "postgresql": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8087/mcp"
+      ]
+    },
+    "scheduler": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8088/mcp"
+      ]
+    },
+    "screenpipe": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8089/mcp"
+      ]
+    },
+    "secret-vault": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8090/mcp"
+      ]
+    },
+    "slack": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8091/mcp"
+      ]
+    },
+    "test-runner": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8092/mcp"
+      ]
+    },
+    "webhook": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8093/mcp"
+      ]
+    },
+    "pieces": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8094/mcp"
+      ]
+    },
+    "ref-tools": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8095/mcp"
+      ]
+    },
+    "desktop-control": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\mcp-stdio-to-http-bridge.js",
+        "http://192.168.0.194:8096/mcp"
+      ]
+    }
+  }
+}

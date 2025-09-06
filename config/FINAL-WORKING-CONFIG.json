@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ultimate-remote": {
+      "command": "node",
+      "args": ["D:\\ultimate mcp server\\working-bridge.js"]
+    }
+  }
+}

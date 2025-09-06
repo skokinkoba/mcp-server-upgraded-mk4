@@ -1,0 +1,76 @@
+{
+  "mcpServers": {
+    "ultimate-remote": {
+      "url": "http://192.168.0.194:8888/mcp",
+      "description": "The Greatest MCP - All 16 servers in one!"
+    },
+    "filesystem-remote": {
+      "url": "http://192.168.0.194:8081/mcp",
+      "description": "File operations"
+    },
+    "memory-remote": {
+      "url": "http://192.168.0.194:8082/mcp",
+      "description": "Persistent memory storage"
+    },
+    "playwright-remote": {
+      "url": "http://192.168.0.194:8085/mcp",
+      "description": "Browser automation"
+    },
+    "exa-remote": {
+      "url": "http://192.168.0.194:8083/mcp",
+      "description": "Advanced search"
+    },
+    "semgrep-remote": {
+      "url": "http://192.168.0.194:8084/mcp",
+      "description": "Security scanning"
+    },
+    "redis-remote": {
+      "url": "http://192.168.0.194:8086/mcp",
+      "description": "Redis caching"
+    },
+    "postgresql-remote": {
+      "url": "http://192.168.0.194:8087/mcp",
+      "description": "Database operations"
+    },
+    "scheduler-remote": {
+      "url": "http://192.168.0.194:8088/mcp",
+      "description": "Task scheduling"
+    },
+    "screenpipe-remote": {
+      "url": "http://192.168.0.194:8089/mcp",
+      "description": "24/7 screen recording"
+    },
+    "secret-vault-remote": {
+      "url": "http://192.168.0.194:8090/mcp",
+      "description": "Secure secrets"
+    },
+    "slack-remote": {
+      "url": "http://192.168.0.194:8091/mcp",
+      "description": "Slack integration"
+    },
+    "test-runner-remote": {
+      "url": "http://192.168.0.194:8092/mcp",
+      "description": "Test automation"
+    },
+    "webhook-remote": {
+      "url": "http://192.168.0.194:8093/mcp",
+      "description": "Webhook handling"
+    },
+    "pieces-remote": {
+      "url": "http://192.168.0.194:8094/mcp",
+      "description": "Code snippets"
+    },
+    "ref-tools-remote": {
+      "url": "http://192.168.0.194:8095/mcp",
+      "description": "Reference tools"
+    },
+    "desktop-control-remote": {
+      "url": "http://192.168.0.194:8096/mcp",
+      "description": "Desktop automation"
+    }
+  },
+  "controlCentre": {
+    "url": "http://192.168.0.194:8070",
+    "description": "Web dashboard to manage all servers"
+  }
+}

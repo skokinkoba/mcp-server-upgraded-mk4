@@ -1,0 +1,123 @@
+{
+  "mcpServers": {
+    "ultimate": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8888, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "filesystem": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8081, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "memory": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8082, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "exa": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8083, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "semgrep": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8084, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "playwright": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8085, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "redis": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8086, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "postgresql": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8087, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "scheduler": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8088, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "screenpipe": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8089, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "secret-vault": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8090, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "slack": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8091, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "test-runner": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8092, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "webhook": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8093, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "pieces": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8094, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "ref-tools": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8095, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    },
+    "desktop-control": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const readline = require('readline'); const http = require('http'); const rl = readline.createInterface({input: process.stdin, output: process.stdout, terminal: false}); rl.on('line', (line) => { const req = http.request({hostname: '192.168.0.194', port: 8096, path: '/mcp', method: 'POST', headers: {'Content-Type': 'application/json'}}, (res) => { let data = ''; res.on('data', (chunk) => data += chunk); res.on('end', () => process.stdout.write(data + '\\n')); }); req.on('error', (e) => process.stdout.write(JSON.stringify({error: e.message}) + '\\n')); req.write(line); req.end(); });"
+      ]
+    }
+  }
+}

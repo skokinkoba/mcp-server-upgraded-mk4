@@ -1,0 +1,140 @@
+{
+  "mcpServers": {
+    "ultimate-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8888/mcp"
+      ]
+    },
+    "filesystem-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8081/mcp"
+      ]
+    },
+    "memory-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8082/mcp"
+      ]
+    },
+    "exa-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8083/mcp"
+      ]
+    },
+    "semgrep-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8084/mcp"
+      ]
+    },
+    "playwright-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8085/mcp"
+      ]
+    },
+    "redis-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8086/mcp"
+      ]
+    },
+    "postgresql-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8087/mcp"
+      ]
+    },
+    "scheduler-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8088/mcp"
+      ]
+    },
+    "screenpipe-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8089/mcp"
+      ]
+    },
+    "secret-vault-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8090/mcp"
+      ]
+    },
+    "slack-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8091/mcp"
+      ]
+    },
+    "test-runner-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8092/mcp"
+      ]
+    },
+    "webhook-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8093/mcp"
+      ]
+    },
+    "pieces-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8094/mcp"
+      ]
+    },
+    "ref-tools-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8095/mcp"
+      ]
+    },
+    "desktop-control-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "http-proxy-cli",
+        "http://192.168.0.194:8096/mcp"
+      ]
+    }
+  }
+}

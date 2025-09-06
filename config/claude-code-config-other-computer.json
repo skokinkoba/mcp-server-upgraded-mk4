@@ -1,0 +1,72 @@
+{
+  "mcpServers": {
+    "ultimate": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8888"]
+    },
+    "filesystem": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8081"]
+    },
+    "memory": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8082"]
+    },
+    "exa": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8083"]
+    },
+    "semgrep": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8084"]
+    },
+    "playwright": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8085"]
+    },
+    "redis": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8086"]
+    },
+    "postgresql": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8087"]
+    },
+    "scheduler": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8088"]
+    },
+    "screenpipe": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8089"]
+    },
+    "secret-vault": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8090"]
+    },
+    "slack": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8091"]
+    },
+    "test-runner": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8092"]
+    },
+    "webhook": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8093"]
+    },
+    "pieces": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8094"]
+    },
+    "ref-tools": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8095"]
+    },
+    "desktop-control": {
+      "command": "node",
+      "args": ["C:\\Users\\YourName\\Desktop\\simple-mcp-bridge.js", "8096"]
+    }
+  }
+}
