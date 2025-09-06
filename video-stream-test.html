@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live Desktop Stream Test</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <style>
         body {
             margin: 0;
@@ -67,31 +68,31 @@
     </style>
 </head>
 <body>
-    <h1>🤖 Live Desktop Control Stream</h1>
+    <h1><i data-lucide="bot"></i> Live Desktop Control Stream</h1>
     <div id="video-container">
         <img id="desktop-stream" alt="Desktop Stream" style="display: none;">
         
         <div class="controls">
-            <button onclick="connect()">🔗 Connect Stream</button>
-            <button onclick="disconnect()">❌ Disconnect</button>
+            <button onclick="connect()"><i data-lucide="wifi"></i> Connect Stream</button>
+            <button onclick="disconnect()"><i data-lucide="wifi-off"></i> Disconnect</button>
             <input type="number" id="fps-input" min="1" max="30" value="15" placeholder="FPS">
-            <button onclick="setFPS()">⚡ Set FPS</button>
+            <button onclick="setFPS()"><i data-lucide="zap"></i> Set FPS</button>
         </div>
         
         <div class="controls">
-            <button onclick="sendClick(100, 100)">🖱️ Test Click</button>
+            <button onclick="sendClick(100, 100)"><i data-lucide="mouse-pointer"></i> Test Click</button>
             <input type="text" id="type-input" placeholder="Type text here">
-            <button onclick="sendType()">⌨️ Type</button>
+            <button onclick="sendType()"><i data-lucide="keyboard"></i> Type</button>
             <input type="text" id="key-input" placeholder="key or key+combo">
-            <button onclick="sendKey()">🔑 Send Key</button>
+            <button onclick="sendKey()"><i data-lucide="command"></i> Send Key</button>
         </div>
         
         <div class="status" id="status">
-            <div>💾 LIVE STREAM ONLY - NO SCREENSHOTS STORED</div>
-            <div>🎥 Status: Disconnected</div>
-            <div>📊 FPS: 0</div>
-            <div>📡 Frames: 0</div>
-            <div>⏱️ Latency: 0ms</div>
+            <div><i data-lucide="hard-drive"></i> LIVE STREAM ONLY - NO SCREENSHOTS STORED</div>
+            <div><i data-lucide="video"></i> Status: Disconnected</div>
+            <div><i data-lucide="bar-chart"></i> FPS: 0</div>
+            <div><i data-lucide="radio"></i> Frames: 0</div>
+            <div><i data-lucide="clock"></i> Latency: 0ms</div>
         </div>
     </div>
 
@@ -242,7 +243,12 @@
             const y = Math.round((e.clientY - rect.top) * scaleY);
             
             sendClick(x, y);
-            log(`🖱️ Clicked at (${x}, ${y})`);
+            log(`<i data-lucide="mouse-pointer"></i> Clicked at (${x}, ${y})`);
+        });
+        
+        // Initialize Lucide icons
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
         });
     </script>
 </body>
