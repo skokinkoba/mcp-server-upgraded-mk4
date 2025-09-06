@@ -1,0 +1,15 @@
+{
+  "timestamp": "2025-09-06T08:28:53.597Z",
+  "issues": [
+    "MCP Tab: Panel not visible when tab clicked",
+    "AUTH Tab: Connection overview section missing"
+  ],
+  "fixes": [
+    "MCP Tab: Fix tab switching logic to show MCP panel",
+    "AUTH Tab: Add .connection-overview with stats"
+  ],
+  "summary": {
+    "totalIssues": 2,
+    "recommendedFixes": 2
+  }
+}
