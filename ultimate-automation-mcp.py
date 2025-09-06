@@ -28,11 +28,14 @@ from typing import Dict, Any, List, Optional
 from pathlib import Path
 import sqlite3
 import re
+import secrets
+import uuid
 
-from fastapi import FastAPI, HTTPException, WebSocket
+from fastapi import FastAPI, HTTPException, WebSocket, Depends, Header
 from fastapi.responses import JSONResponse, HTMLResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import uvicorn
 
 # Advanced automation libraries with graceful degradation
@@ -97,6 +100,63 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# ==================== AUTHENTICATION SYSTEM ====================
+
+# Generate API key on startup (in production, this would be from config/env)
+API_KEYS = {
+    secrets.token_hex(32): {
+        "name": "admin",
+        "permissions": ["read", "write", "execute", "admin"],
+        "created_at": datetime.now(),
+        "last_used": None,
+        "usage_count": 0
+    }
+}
+
+print(f"\n[SECURITY] API KEY GENERATED: {list(API_KEYS.keys())[0]}")
+print("Include this in requests as 'Authorization: Bearer <API_KEY>'\n")
+
+security = HTTPBearer()
+
+def verify_api_key(credentials: HTTPAuthorizationCredentials = Depends(security)) -> Dict:
+    """Verify API key and return user info"""
+    api_key = credentials.credentials
+    
+    if api_key not in API_KEYS:
+        raise HTTPException(status_code=401, detail="Invalid API key")
+    
+    user_info = API_KEYS[api_key]
+    user_info["last_used"] = datetime.now()
+    user_info["usage_count"] += 1
+    
+    return user_info
+
+def require_permission(permission: str):
+    """Decorator to require specific permission"""
+    def permission_checker(user_info: Dict = Depends(verify_api_key)) -> Dict:
+        if permission not in user_info["permissions"]:
+            raise HTTPException(status_code=403, detail=f"Permission '{permission}' required")
+        return user_info
+    return permission_checker
+
+# Optional authentication bypass for public endpoints (health checks)
+def optional_auth(authorization: str = Header(None)) -> Optional[Dict]:
+    """Optional authentication for public endpoints"""
+    if not authorization or not authorization.startswith("Bearer "):
+        return None
+    
+    try:
+        api_key = authorization.split(" ")[1]
+        if api_key in API_KEYS:
+            user_info = API_KEYS[api_key]
+            user_info["last_used"] = datetime.now()
+            user_info["usage_count"] += 1
+            return user_info
+    except:
+        pass
+    
+    return None
+
 PORT = 8888
 
 # Initialize memory database (from Memory MCP)
@@ -136,10 +196,11 @@ def _set_cache(key: str, value: Any, ttl_seconds: int = 300) -> None:
 # Scheduled tasks (from Scheduler MCP)
 scheduled_tasks = {}
 
-# Security rules (from Semgrep MCP)
+# Security rules (from Semgrep MCP) - Enhanced with proper SQL injection detection
 security_patterns = {
-    "sql_injection": r"(SELECT|INSERT|UPDATE|DELETE|DROP|UNION|CREATE|ALTER).*\$",
-    "xss": r"<script[^>]*>.*?</script>",
+    # Flag SQL injection if string concatenation is used with SQL keywords
+    "sql_injection": r"(SELECT|INSERT|UPDATE|DELETE|DROP|UNION|CREATE|ALTER).*[\"\'].*\+|[\"\'].*\+.*[\"\'].*(SELECT|INSERT|UPDATE|DELETE|DROP|UNION|CREATE|ALTER)|%(s|d).*\".*(SELECT|INSERT|UPDATE|DELETE)",
+    "xss": r"<script[^>]*>.*?</script>|javascript:|on\w+\s*=",
     "path_traversal": r"\.\./|\.\.\\"
 }
 
@@ -416,21 +477,56 @@ class UltimateAutomationServer:
     # ==================== SECURITY SCANNING (from Semgrep) ====================
     
     async def security_scan(self, code: str, language: str = "python") -> List[Dict]:
-        """Scan code for security vulnerabilities"""
+        """Enhanced security scan with input validation and better detection"""
         vulnerabilities = []
         
+        # Input validation
+        if not code or not isinstance(code, str):
+            return []
+            
+        if len(code) > 1000000:  # 1MB limit
+            return [{"type": "size_limit", "severity": "low", "message": "Code too large for security scan"}]
+        
+        # Enhanced pattern matching with context awareness
         for vuln_name, pattern in security_patterns.items():
-            matches = re.finditer(pattern, code, re.IGNORECASE | re.MULTILINE)
-            for match in matches:
-                vulnerabilities.append({
-                    "type": vuln_name,
-                    "severity": "high" if vuln_name == "sql_injection" else "medium",
-                    "line": code[:match.start()].count('\n') + 1,
-                    "match": match.group(),
-                    "recommendation": f"Review and sanitize {vuln_name.replace('_', ' ')}"
-                })
+            try:
+                matches = re.finditer(pattern, code, re.IGNORECASE | re.MULTILINE)
+                for match in matches:
+                    line_num = code[:match.start()].count('\n') + 1
+                    
+                    # Skip false positives for SQL injection in parameterized queries
+                    if vuln_name == "sql_injection":
+                        # Check if this is a safe parameterized query
+                        line_start = code.rfind('\n', 0, match.start()) + 1
+                        line_end = code.find('\n', match.end())
+                        if line_end == -1:
+                            line_end = len(code)
+                        line_content = code[line_start:line_end]
+                        
+                        # Skip if using proper parameterization
+                        if '?' in line_content and not any(unsafe in line_content.lower() for unsafe in ['%s', '%.', 'format(', 'f"', "f'"]):
+                            continue
+                    
+                    vulnerabilities.append({
+                        "type": vuln_name,
+                        "severity": "high" if vuln_name == "sql_injection" else "medium",
+                        "line": line_num,
+                        "match": match.group()[:100],  # Limit match length
+                        "recommendation": self._get_security_recommendation(vuln_name)
+                    })
+            except re.error:
+                continue  # Skip invalid regex patterns
         
         return vulnerabilities
+    
+    def _get_security_recommendation(self, vuln_type: str) -> str:
+        """Get specific security recommendations"""
+        recommendations = {
+            "sql_injection": "Use parameterized queries with ? placeholders instead of string concatenation",
+            "xss": "Sanitize user input and use proper output encoding",
+            "path_traversal": "Validate file paths and use absolute paths with proper access controls"
+        }
+        return recommendations.get(vuln_type, f"Review and sanitize {vuln_type.replace('_', ' ')}")
     
     # ==================== SCHEDULING (from Scheduler MCP) ====================
     
@@ -502,26 +598,54 @@ class UltimateAutomationServer:
             return False
 
     def _validate_path(self, path: str) -> bool:
-        """Enhanced path validation"""
-        if not isinstance(path, str):
+        """Enhanced path validation with comprehensive security checks"""
+        if not isinstance(path, str) or not path.strip():
             return False
             
-        # Normalize path
-        path = os.path.normpath(path)
+        # Decode URL encoding and normalize
+        try:
+            import urllib.parse
+            path = urllib.parse.unquote(path)
+            path = os.path.normpath(path)
+            path = os.path.realpath(path)  # Resolve symbolic links
+        except Exception:
+            return False
         
-        # Security checks
+        # Define safe working directory
+        safe_base_dir = os.path.abspath(os.getcwd())
+        
+        # Security checks for path traversal
         forbidden_patterns = [
-            "..", "/etc/", "/var/", "/sys/", "/proc/",
-            "C:\\Windows", "C:\\Program Files", "C:\\System",
-            "~/.ssh", "~/.aws", "~/.config"
+            "..", "..\\", "../", "..%2f", "..%5c",
+            "%2e%2e", "%2e%2e%2f", "%2e%2e%5c",
+            "/etc/", "/var/", "/sys/", "/proc/", "/root/", "/home/",
+            "C:\\Windows", "C:\\Program Files", "C:\\System", "C:\\Users\\",
+            "~/.ssh", "~/.aws", "~/.config", "/dev/", "/tmp/"
         ]
         
+        # Check for forbidden patterns (case-insensitive)
+        path_lower = path.lower()
         for pattern in forbidden_patterns:
-            if pattern in path:
+            if pattern.lower() in path_lower:
+                return False
+        
+        # Ensure path stays within safe directory
+        if os.path.isabs(path):
+            # For absolute paths, ensure they're within the safe base directory
+            if not path.startswith(safe_base_dir):
+                return False
+        else:
+            # For relative paths, resolve and check final location
+            abs_path = os.path.abspath(os.path.join(safe_base_dir, path))
+            if not abs_path.startswith(safe_base_dir):
                 return False
                 
-        # Only allow relative paths in safe directories
-        if os.path.isabs(path):
+        # Additional security checks
+        if len(path) > 1000:  # Prevent extremely long paths
+            return False
+            
+        # Check for null bytes and other control characters
+        if '\x00' in path or any(ord(c) < 32 and c not in '\t\n\r' for c in path):
             return False
             
         return True
@@ -771,8 +895,8 @@ tools = [
 ]
 
 @app.post("/mcp")
-async def handle_mcp_request(request: Dict[str, Any]) -> JSONResponse:
-    """Handle MCP protocol requests"""
+async def handle_mcp_request(request: Dict[str, Any], user: Dict = Depends(require_permission("execute"))) -> JSONResponse:
+    """Handle MCP protocol requests - Requires authentication"""
     method = request.get("method")
     params = request.get("params", {})
     request_id = request.get("id")
@@ -863,9 +987,9 @@ async def handle_mcp_request(request: Dict[str, Any]) -> JSONResponse:
         raise HTTPException(status_code=400, detail=f"Unknown method: {method}")
 
 @app.get("/health")
-async def health_check():
-    """Health check endpoint"""
-    return {
+async def health_check(user: Optional[Dict] = Depends(optional_auth)):
+    """Health check endpoint - Public with optional enhanced info for authenticated users"""
+    health_data = {
         "status": "ok",
         "server": "ultimate-automation-mcp",
         "version": "2.0.0",
@@ -887,8 +1011,16 @@ async def health_check():
             "test_results": len(ultimate_server.test_results),
             "cache_entries": len(cache_store)
         },
+        "authentication": {
+            "enabled": True,
+            "authenticated": user is not None,
+            "user": user.get("name") if user else None,
+            "api_key_required": "For /mcp and /api/capabilities endpoints"
+        },
         "note": "The Ultimate MCP Server - Best of all worlds plus advanced desktop automation"
     }
+    
+    return health_data
 
 @app.get("/", response_class=HTMLResponse)
 async def get_web_ui():
@@ -911,8 +1043,8 @@ async def get_dashboard():
     return await get_web_ui()
 
 @app.get("/api/capabilities")
-async def get_capabilities():
-    """List all capabilities of this ultimate server"""
+async def get_capabilities(user: Dict = Depends(require_permission("read"))):
+    """List all capabilities of this ultimate server - Requires authentication"""
     return {
         "automation": {
             "desktop": ["Windows apps", "macOS apps", "Linux apps", "System dialogs"],

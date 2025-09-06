@@ -1,0 +1,54 @@
+{
+  "timestamp": 1757132258392,
+  "tools": {
+    "analytics": {
+      "status": "active",
+      "url": "http://localhost:3333"
+    },
+    "chatsMonitor": {
+      "status": "active",
+      "url": "http://localhost:9876"
+    },
+    "healthCheck": {
+      "status": "pending"
+    },
+    "debugger": {
+      "status": "pending"
+    },
+    "playwright": {
+      "status": "pending"
+    },
+    "mcpServer": {
+      "status": "active",
+      "url": "http://localhost:8888"
+    }
+  },
+  "agents": {
+    "debugger": {
+      "analysis": [
+        "Missing error handling in some async functions",
+        "Could improve input validation",
+        "Some functions could benefit from better documentation"
+      ],
+      "recommendations": [
+        "Add unit tests for critical functions",
+        "Implement circuit breaker pattern for external dependencies",
+        "Add comprehensive logging for better debugging",
+        "Consider implementing health check endpoints for each feature"
+      ]
+    }
+  },
+  "comprehensive": {
+    "codeQuality": 85,
+    "performance": 50,
+    "security": 80,
+    "reliability": 100,
+    "maintainability": 80
+  },
+  "finalVerdict": "FAIR - Significant improvements required",
+  "actionItems": [
+    "Enhance security measures and input validation",
+    "Optimize performance and reduce response times",
+    "Add comprehensive testing and monitoring"
+  ]
+}
