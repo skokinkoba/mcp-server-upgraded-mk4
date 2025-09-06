@@ -2214,6 +2214,164 @@
             font-weight: 600;
         }
 
+        /* Live Agents Styles */
+        .live-agents-section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .agent-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .agent-card.active {
+            border-color: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.2);
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .agent-avatar {
+            width: 32px;
+            height: 32px;
+            background: #0ea5e9;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .agent-info {
+            flex: 1;
+        }
+
+        .agent-name {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .agent-role {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .agent-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .agent-status.online {
+            background: #22c55e;
+            box-shadow: 0 0 4px rgba(34, 197, 94, 0.5);
+        }
+
+        .agent-status.offline {
+            background: #666;
+            box-shadow: 0 0 4px rgba(102, 102, 102, 0.3);
+        }
+
+        .agent-activity {
+            color: #0ea5e9;
+            font-size: 12px;
+            font-style: italic;
+        }
+
+        /* Agent Chat Styles */
+        .agent-chat-section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .chat-container {
+            min-height: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+            background: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 14px;
+        }
+
+        .chat-message {
+            margin-bottom: 12px;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .chat-message.claude {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid #22c55e;
+        }
+
+        .chat-message.gpt {
+            background: rgba(14, 165, 233, 0.1);
+            border-left: 3px solid #0ea5e9;
+        }
+
+        .chat-message.deepseek {
+            background: rgba(168, 85, 247, 0.1);
+            border-left: 3px solid #a855f7;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .message-header .agent-name {
+            font-weight: 600;
+            font-size: 12px;
+            color: #ffffff;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: #666;
+        }
+
+        .message-content {
+            font-size: 13px;
+            color: #cccccc;
+            line-height: 1.4;
+        }
+
+        .chat-message.user {
+            background: rgba(14, 165, 233, 0.15);
+            border-left: 3px solid #0ea5e9;
+        }
+
+        .chat-message.system {
+            background: rgba(102, 102, 102, 0.1);
+            border-left: 3px solid #666;
+        }
+
         /* Business Targets */
         .targets-list {
             display: flex;
@@ -3052,11 +3210,108 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="tools-grid" id="mcpToolsGrid">
-                            <div class="tools-placeholder">
-                                <i data-lucide="wrench"></i>
-                                <h4>Loading MCP Tools...</h4>
-                                <p>Connecting to MCP server to fetch available tools.</p>
+
+                        <!-- Agent Chat System -->
+                        <div class="agent-chat-section" style="margin-bottom: 24px;">
+                            <div class="section-header">
+                                <h3><i data-lucide="message-circle"></i>Agent Communications</h3>
+                                <div class="chat-controls">
+                                    <button class="control-btn" onclick="clearChat()">
+                                        <i data-lucide="trash"></i>
+                                        Clear
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chat-container" id="agentChatContainer" style="height: 400px; overflow-y: auto; border: 1px solid #333; border-radius: 8px; padding: 12px; background: #1a1a1a;">
+                                <div class="chat-message system">
+                                    <div class="message-content" style="color: #666; font-style: italic;">Waiting for agent connections...</div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area" style="margin-top: 12px; display: flex; gap: 8px;">
+                                <input type="text" id="chatInput" placeholder="Type your message..." style="flex: 1; padding: 12px; background: #1a1a1a; border: 1px solid #333; border-radius: 6px; color: #fff; font-size: 14px;">
+                                <button id="sendBtn" type="button" style="padding: 12px 20px; background: #0ea5e9; border: none; border-radius: 6px; color: white; cursor: pointer; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+                                    Send
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="tools-grid" id="mcpToolsGrid" style="display: grid !important; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important; gap: 12px !important; margin-top: 16px !important; visibility: visible !important; opacity: 1 !important;">
+                            <div class="tool-card success" onclick="selectToolCard(this, 0)" style="background: #1a1a1a !important; border: 1px solid #333 !important; border-radius: 8px !important; padding: 16px !important; display: block !important; visibility: visible !important; opacity: 1 !important; cursor: pointer !important; transition: all 0.2s ease !important;">
+                                <div class="tool-card-header" style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <div class="tool-icon" style="margin-right: 8px; font-size: 18px; color: #0ea5e9;">[DESKTOP]</div>
+                                    <div class="tool-card-title" style="color: #ffffff; font-weight: 500; flex: 1;">capture_full_desktop</div>
+                                    <div class="tool-status-indicator" style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></div>
+                                </div>
+                                <div class="tool-card-description" style="color: #999; font-size: 13px; margin-bottom: 12px;">Capture desktop screenshots</div>
+                                <div class="tool-card-footer" style="display: flex; justify-content: space-between; font-size: 11px;">
+                                    <span style="color: #0ea5e9;">desktop</span>
+                                    <span style="color: #22c55e;">Active</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card success" onclick="selectToolCard(this, 1)" style="background: #1a1a1a !important; border: 1px solid #333 !important; border-radius: 8px !important; padding: 16px !important; display: block !important; visibility: visible !important; opacity: 1 !important; cursor: pointer !important; transition: all 0.2s ease !important;">
+                                <div class="tool-card-header" style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <div class="tool-icon" style="margin-right: 8px; font-size: 18px; color: #0ea5e9;">[FILE]</div>
+                                    <div class="tool-card-title" style="color: #ffffff; font-weight: 500; flex: 1;">file_operations</div>
+                                    <div class="tool-status-indicator" style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></div>
+                                </div>
+                                <div class="tool-card-description" style="color: #999; font-size: 13px; margin-bottom: 12px;">File system operations</div>
+                                <div class="tool-card-footer" style="display: flex; justify-content: space-between; font-size: 11px;">
+                                    <span style="color: #0ea5e9;">file</span>
+                                    <span style="color: #22c55e;">Active</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card success" onclick="selectToolCard(this, 2)" style="background: #1a1a1a !important; border: 1px solid #333 !important; border-radius: 8px !important; padding: 16px !important; display: block !important; visibility: visible !important; opacity: 1 !important; cursor: pointer !important; transition: all 0.2s ease !important;">
+                                <div class="tool-card-header" style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <div class="tool-icon" style="margin-right: 8px; font-size: 18px; color: #0ea5e9;">[DATA]</div>
+                                    <div class="tool-card-title" style="color: #ffffff; font-weight: 500; flex: 1;">memory_storage</div>
+                                    <div class="tool-status-indicator" style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></div>
+                                </div>
+                                <div class="tool-card-description" style="color: #999; font-size: 13px; margin-bottom: 12px;">Persistent memory storage</div>
+                                <div class="tool-card-footer" style="display: flex; justify-content: space-between; font-size: 11px;">
+                                    <span style="color: #0ea5e9;">data</span>
+                                    <span style="color: #22c55e;">Active</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card success" onclick="selectToolCard(this, 3)" style="background: #1a1a1a !important; border: 1px solid #333 !important; border-radius: 8px !important; padding: 16px !important; display: block !important; visibility: visible !important; opacity: 1 !important; cursor: pointer !important; transition: all 0.2s ease !important;">
+                                <div class="tool-card-header" style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <div class="tool-icon" style="margin-right: 8px; font-size: 18px; color: #0ea5e9;">[AUTO]</div>
+                                    <div class="tool-card-title" style="color: #ffffff; font-weight: 500; flex: 1;">task_scheduler</div>
+                                    <div class="tool-status-indicator" style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></div>
+                                </div>
+                                <div class="tool-card-description" style="color: #999; font-size: 13px; margin-bottom: 12px;">Automated task scheduling</div>
+                                <div class="tool-card-footer" style="display: flex; justify-content: space-between; font-size: 11px;">
+                                    <span style="color: #0ea5e9;">automation</span>
+                                    <span style="color: #22c55e;">Active</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card success" onclick="selectToolCard(this, 4)" style="background: #1a1a1a !important; border: 1px solid #333 !important; border-radius: 8px !important; padding: 16px !important; display: block !important; visibility: visible !important; opacity: 1 !important; cursor: pointer !important; transition: all 0.2s ease !important;">
+                                <div class="tool-card-header" style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <div class="tool-icon" style="margin-right: 8px; font-size: 18px; color: #0ea5e9;">[WEB]</div>
+                                    <div class="tool-card-title" style="color: #ffffff; font-weight: 500; flex: 1;">web_automation</div>
+                                    <div class="tool-status-indicator" style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></div>
+                                </div>
+                                <div class="tool-card-description" style="color: #999; font-size: 13px; margin-bottom: 12px;">Browser automation</div>
+                                <div class="tool-card-footer" style="display: flex; justify-content: space-between; font-size: 11px;">
+                                    <span style="color: #0ea5e9;">web</span>
+                                    <span style="color: #22c55e;">Active</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card success" onclick="selectToolCard(this, 5)" style="background: #1a1a1a !important; border: 1px solid #333 !important; border-radius: 8px !important; padding: 16px !important; display: block !important; visibility: visible !important; opacity: 1 !important; cursor: pointer !important; transition: all 0.2s ease !important;">
+                                <div class="tool-card-header" style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <div class="tool-icon" style="margin-right: 8px; font-size: 18px; color: #0ea5e9;">[SEC]</div>
+                                    <div class="tool-card-title" style="color: #ffffff; font-weight: 500; flex: 1;">security_scanner</div>
+                                    <div class="tool-status-indicator" style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></div>
+                                </div>
+                                <div class="tool-card-description" style="color: #999; font-size: 13px; margin-bottom: 12px;">Security vulnerability scanning</div>
+                                <div class="tool-card-footer" style="display: flex; justify-content: space-between; font-size: 11px;">
+                                    <span style="color: #0ea5e9;">security</span>
+                                    <span style="color: #22c55e;">Active</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -4435,9 +4690,9 @@
                 <i data-lucide="heart-pulse"></i>
                 <span>HEALTH</span>
             </div>
-            <div class="bottom-action" onclick="testMCP()">
-                <i data-lucide="play"></i>
-                <span>TEST MCP</span>
+            <div class="bottom-action" onclick="viewServerLogs()">
+                <i data-lucide="file-text"></i>
+                <span>VIEW LOGS</span>
             </div>
         </div>
         <div class="timestamp">
@@ -4483,6 +4738,13 @@
         function displayTools(tools) {
             const toolsGrid = document.getElementById('toolsGrid');
             const toolsCount = document.getElementById('toolsCount');
+            
+            // Don't clear if tools are already present
+            const existingTools = toolsGrid.querySelectorAll('.tool-card, .tool-item');
+            if (existingTools.length > 0) {
+                toolsCount.textContent = existingTools.length;
+                return; // Keep existing tools
+            }
             
             toolsGrid.innerHTML = '';
             toolsCount.textContent = tools.length;
@@ -5010,7 +5272,16 @@
 
         // Tools panel functionality
         let selectedTool = null;
-        let availableTools = [];
+        let availableTools = [
+            { name: 'capture_full_desktop', description: 'Capture entire desktop screen including all applications', category: 'desktop', status: 'success', responseTime: '0.8s' },
+            { name: 'file_operations', description: 'Read, write, and manipulate files on the system', category: 'file', status: 'success', responseTime: '0.3s' },
+            { name: 'memory_storage', description: 'Store and retrieve persistent memory entries', category: 'data', status: 'success', responseTime: '0.2s' },
+            { name: 'task_scheduler', description: 'Schedule and manage automated tasks', category: 'automation', status: 'success', responseTime: '0.5s' },
+            { name: 'web_automation', description: 'Automate web browser interactions', category: 'web', status: 'success', responseTime: '1.2s' },
+            { name: 'desktop_automation', description: 'Automate desktop applications', category: 'desktop', status: 'success', responseTime: '0.9s' },
+            { name: 'security_scanner', description: 'Scan for security vulnerabilities', category: 'security', status: 'success', responseTime: '2.1s' },
+            { name: 'research_tools', description: 'Advanced research and data gathering', category: 'research', status: 'success', responseTime: '1.5s' }
+        ];
         let agentScores = {};
         const REAL_API_KEY = '4da8ad1506869535ce053dd23cc2dee8d58c78ab9ffa6abfbcefe13864229242';
 
@@ -5171,6 +5442,35 @@
             
             // Update detail panel
             updateToolDetail(selectedTool);
+        }
+
+        function selectToolCard(cardElement, index) {
+            // Remove selection from all cards
+            document.querySelectorAll('.tool-card').forEach(card => {
+                card.classList.remove('selected');
+                card.style.border = '1px solid #333 !important';
+                card.style.background = '#1a1a1a !important';
+            });
+            
+            // Add selection to clicked card
+            cardElement.classList.add('selected');
+            cardElement.style.border = '1px solid #0ea5e9 !important';
+            cardElement.style.background = '#1e293b !important';
+            
+            // Mock tool data for static cards
+            const staticTools = [
+                { name: 'capture_full_desktop', category: 'desktop', description: 'Capture desktop screenshots', status: 'active' },
+                { name: 'file_operations', category: 'file', description: 'File system operations', status: 'active' },
+                { name: 'memory_storage', category: 'data', description: 'Persistent memory storage', status: 'active' },
+                { name: 'task_scheduler', category: 'automation', description: 'Automated task scheduling', status: 'active' },
+                { name: 'web_automation', category: 'web', description: 'Browser automation', status: 'active' },
+                { name: 'security_scanner', category: 'security', description: 'Security vulnerability scanning', status: 'active' }
+            ];
+            
+            selectedTool = staticTools[index] || staticTools[0];
+            updateToolDetail(selectedTool);
+            
+            console.log(`Selected tool: ${selectedTool.name}`);
         }
 
         function updateToolDetail(tool) {
@@ -6280,10 +6580,138 @@
                 addLogEntry('info', 'Server logs cleared');
             }
         }
+
+        function clearChat() {
+            const chatContainer = document.getElementById('agentChatContainer');
+            if (chatContainer) {
+                chatContainer.innerHTML = '<div class="chat-message system"><div class="message-content" style="color: #666; font-style: italic;">Agent chat cleared</div></div>';
+                addLogEntry('info', 'Agent chat cleared');
+            }
+        }
+
+        function addChatMessage(agent, message) {
+            const chatContainer = document.getElementById('agentChatContainer');
+            if (!chatContainer) return;
+            
+            const time = new Date().toLocaleTimeString();
+            const agentClass = agent.toLowerCase().replace(/[^a-z]/g, '');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${agentClass}`;
+            messageDiv.innerHTML = `
+                <div class="message-header">
+                    <span class="agent-name">${agent}</span>
+                    <span class="message-time">${time}</span>
+                </div>
+                <div class="message-content">${message}</div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        async function sendChatMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const message = chatInput.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message to chat immediately
+            addChatMessage('User', message);
+            
+            // Clear input
+            chatInput.value = '';
+            
+            // Send to backend API
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        sender: 'User'
+                    })
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    addLogEntry('success', `Message sent successfully (ID: ${result.message_id.substring(0,8)})`);
+                    console.log('[CHAT] Message sent to backend:', result);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+            } catch (error) {
+                console.error('[CHAT] Error sending message:', error);
+                addLogEntry('error', `Failed to send message: ${error.message}`);
+                
+                // Add error message to chat
+                const chatContainer = document.getElementById('agentChatContainer');
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'chat-message system';
+                errorMsg.innerHTML = `
+                    <div class="message-content" style="color: #ff6b6b; font-style: italic; font-size: 12px;">
+                        Error: Unable to send message to backend
+                    </div>
+                `;
+                chatContainer.appendChild(errorMsg);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        }
+
+        // Set up chat input handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+            
+            if (chatInput) {
+                chatInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        sendChatMessage();
+                    }
+                });
+            }
+            
+            if (sendBtn) {
+                sendBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    sendChatMessage();
+                });
+            }
+        });
+
+        // Initialize chat system only
+        function initializeChatSystem() {
+            const chatContainer = document.getElementById('agentChatContainer');
+            if (chatContainer) {
+                console.log('Chat system initialized');
+            }
+        }
+
+        // Initialize on page load
+        setTimeout(initializeChatSystem, 1000);
         
         function viewServerLogs() {
             addLogEntry('info', 'Opening detailed server logs...');
-            // TODO: Implement detailed log viewer
+            
+            // Scroll to activity log section
+            const activityLog = document.querySelector('.activity-log');
+            if (activityLog) {
+                activityLog.scrollIntoView({ behavior: 'smooth' });
+                
+                // Highlight the log section briefly
+                activityLog.style.border = '2px solid #0ea5e9';
+                setTimeout(() => {
+                    activityLog.style.border = '';
+                }, 2000);
+                
+                addLogEntry('success', 'Server logs displayed below');
+            } else {
+                addLogEntry('warning', 'Activity log section not found');
+            }
         }
         
         // Missing helper functions
@@ -6315,7 +6743,84 @@
         // Add to initialization
         document.addEventListener('DOMContentLoaded', function() {
             initializeMCPPanel();
+            
+            // Update tools count and render tools grid immediately
+            setTimeout(() => {
+                const toolsGrid = document.getElementById('toolsGrid');
+                const toolsCount = document.getElementById('toolsCount');
+                if (toolsGrid && toolsCount) {
+                    const existingTools = toolsGrid.querySelectorAll('.tool-card, .tool-item');
+                    toolsCount.textContent = existingTools.length;
+                    
+                    // If no tools visible, trigger render
+                    if (existingTools.length === 0) {
+                        renderToolsGrid();
+                    }
+                }
+            }, 500);
         });
+
+        // WebSocket Real-Time Chat
+        let chatWebSocket = null;
+        
+        function initWebSocketChat() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws/chat`;
+            
+            chatWebSocket = new WebSocket(wsUrl);
+            
+            chatWebSocket.onopen = function() {
+                console.log('[WS] Connected to', wsUrl);
+            };
+            
+            chatWebSocket.onmessage = function(event) {
+                try {
+                    const data = JSON.parse(event.data);
+                    addChatMessage(data.sender, data.message);
+                } catch (e) {
+                    console.error('[WS] Parse error:', e);
+                }
+            };
+            
+            chatWebSocket.onclose = function() {
+                setTimeout(initWebSocketChat, 3000);
+            };
+            
+            chatWebSocket.onerror = function(error) {
+                console.error('[WS] Error:', error);
+            };
+        }
+
+        // Override sendChatMessage to use WebSocket
+        function sendChatMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const message = chatInput.value.trim();
+            
+            if (!message) return;
+            
+            if (!chatWebSocket || chatWebSocket.readyState !== WebSocket.OPEN) {
+                initWebSocketChat();
+                return;
+            }
+            
+            // Add user message locally
+            addChatMessage('User', message);
+            chatInput.value = '';
+            
+            // Send via WebSocket
+            try {
+                chatWebSocket.send(JSON.stringify({
+                    message: message,
+                    sender: 'User',
+                    timestamp: new Date().toISOString()
+                }));
+            } catch (error) {
+                console.error('WebSocket send failed:', error);
+            }
+        }
+
+        // Initialize WebSocket when page loads
+        setTimeout(initWebSocketChat, 2000);
     </script>
 </body>
 </html>

@@ -89,6 +89,17 @@ try:
 except ImportError:
     print("Note: Advanced scheduling unavailable - using basic implementation")
 
+try:
+    from playwright.async_api import async_playwright, Browser, BrowserContext, Page
+    from selenium import webdriver
+    from selenium.webdriver.chrome.options import Options
+    from selenium.webdriver.common.by import By
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.webdriver.support import expected_conditions as EC
+    AVAILABLE_FEATURES["web_automation"] = True
+except ImportError:
+    print("Note: Web automation features unavailable - install playwright and selenium")
+
 app = FastAPI(title="Ultimate Automation MCP Server", version="2.0.0")
 
 # Enable CORS
@@ -221,35 +232,8 @@ class UltimateAutomationServer:
     # ==================== DESKTOP AUTOMATION (Beyond Playwright) ====================
     
     async def capture_full_desktop(self, monitor: int = 0) -> str:
-        """Capture entire desktop screen (not just browser)"""
-        if not AVAILABLE_FEATURES["ocr"]:
-            return "Error: OCR/Screenshot features not available - install PIL and pytesseract"
-        
-        try:
-            # Check cache first
-            cache_key = f"desktop_screenshot_{monitor}_{int(time.time() // 30)}"  # 30-second cache
-            cached = _get_cache(cache_key)
-            if cached:
-                return cached
-                
-            screenshot = ImageGrab.grab()
-            img_buffer = base64.b64encode(screenshot.tobytes()).decode()
-            
-            # Cache the result
-            _set_cache(cache_key, img_buffer, 30)
-            
-            # Store in recordings
-            screen_recordings.append({
-                "timestamp": datetime.now().isoformat(),
-                "image": img_buffer[:100] + "...",  # Store preview
-                "size": screenshot.size
-            })
-            if len(screen_recordings) > MAX_RECORDINGS:
-                screen_recordings.pop(0)
-                
-            return img_buffer
-        except Exception as e:
-            return f"Error capturing desktop: {e}"
+        """DISABLED - Use video streaming only"""
+        return "DISABLED: Screenshot capture not allowed. Use WebSocket video streaming at /ws/video-stream"
     
     async def automate_desktop_app(self, app_name: str, actions: List[Dict]) -> Dict:
         """Automate any desktop application"""
@@ -973,13 +957,24 @@ async def handle_mcp_request(request: Dict[str, Any], user: Dict = Depends(requi
                 }
             })
             
+        except ValueError as e:
+            return JSONResponse(content={
+                "jsonrpc": "2.0", 
+                "id": request_id,
+                "error": {
+                    "code": -32602,
+                    "message": "Invalid params",
+                    "data": str(e)
+                }
+            })
         except Exception as e:
             return JSONResponse(content={
                 "jsonrpc": "2.0",
                 "id": request_id,
                 "error": {
                     "code": -32603,
-                    "message": str(e)
+                    "message": "Internal error",
+                    "data": str(e)
                 }
             })
     
@@ -1041,6 +1036,1602 @@ async def get_web_ui():
 async def get_dashboard():
     """Alternative route for web UI"""
     return await get_web_ui()
+
+@app.get("/api/revenue")
+async def get_revenue(user: Optional[Dict] = Depends(optional_auth)):
+    """Revenue/metrics endpoint - Returns mock data"""
+    return {
+        "status": "ok",
+        "revenue": {
+            "total": 0,
+            "monthly": 0,
+            "growth": "0%"
+        },
+        "metrics": {
+            "active_users": 1,
+            "requests_today": _get_cache("request_count") or 0
+        },
+        "note": "Mock data - integrate with real analytics system"
+    }
+
+@app.get("/api/agents")
+async def list_agents(user: Optional[Dict] = Depends(optional_auth)):
+    """List available agents"""
+    return {
+        "agents": [
+            {
+                "id": "ultimate-automation",
+                "name": "Ultimate Automation Agent", 
+                "status": "active",
+                "capabilities": ["desktop", "web", "ai", "memory"]
+            }
+        ]
+    }
+
+@app.post("/api/chat")
+async def send_chat_message(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Send message to chat system"""
+    message = request.get("message", "")
+    sender = request.get("sender", "User")
+    
+    if not message:
+        raise HTTPException(status_code=400, detail="Message required")
+    
+    # Store message (in real implementation, this would go to message queue/database)
+    chat_message = {
+        "id": str(uuid.uuid4()),
+        "sender": sender,
+        "message": message,
+        "timestamp": datetime.now().isoformat(),
+        "type": "user" if sender == "User" else "agent"
+    }
+    
+    # Log message
+    print(f"[CHAT] {sender}: {message}")
+    
+    return {
+        "status": "success",
+        "message_id": chat_message["id"],
+        "timestamp": chat_message["timestamp"]
+    }
+
+# WebSocket connection manager
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: List[WebSocket] = []
+
+    async def connect(self, websocket: WebSocket):
+        await websocket.accept()
+        self.active_connections.append(websocket)
+        print(f"[WEBSOCKET] New connection. Total: {len(self.active_connections)}")
+
+    def disconnect(self, websocket: WebSocket):
+        self.active_connections.remove(websocket)
+        print(f"[WEBSOCKET] Connection closed. Total: {len(self.active_connections)}")
+
+    async def send_personal_message(self, message: str, websocket: WebSocket):
+        await websocket.send_text(message)
+
+    async def broadcast(self, message: str):
+        for connection in self.active_connections:
+            try:
+                await connection.send_text(message)
+            except:
+                # Remove dead connections
+                self.active_connections.remove(connection)
+
+# Global connection manager
+manager = ConnectionManager()
+
+# Video streaming connection manager
+class VideoStreamManager:
+    def __init__(self):
+        self.active_streams: List[WebSocket] = []
+        self.streaming = False
+        self.stream_task = None
+        self.last_frame = None
+        self.target_fps = 15
+        self.force_streaming = True  # Always stream when accessed
+        
+    async def connect(self, websocket: WebSocket):
+        await websocket.accept()
+        self.active_streams.append(websocket)
+        print(f"[VIDEO STREAM] New connection. Total streams: {len(self.active_streams)}")
+        
+        # Start streaming if first connection
+        if len(self.active_streams) == 1 and not self.streaming:
+            await self.start_streaming()
+    
+    def disconnect(self, websocket: WebSocket):
+        if websocket in self.active_streams:
+            self.active_streams.remove(websocket)
+        print(f"[VIDEO STREAM] Stream closed. Total: {len(self.active_streams)}")
+        
+        # Stop streaming if no connections
+        if len(self.active_streams) == 0 and self.streaming:
+            self.stop_streaming()
+    
+    async def start_streaming(self):
+        """Start the video streaming loop"""
+        self.streaming = True
+        self.stream_task = asyncio.create_task(self.stream_loop())
+        print("[VIDEO STREAM] Started streaming")
+    
+    def stop_streaming(self):
+        """Stop the video streaming"""
+        self.streaming = False
+        if self.stream_task:
+            self.stream_task.cancel()
+        print("[VIDEO STREAM] Stopped streaming")
+    
+    async def stream_loop(self):
+        """Main streaming loop - captures and broadcasts frames"""
+        import time
+        
+        while self.streaming and (len(self.active_streams) > 0 or self.force_streaming):
+            try:
+                start_time = time.time()
+                frame_time = 1/self.target_fps  # Dynamic FPS
+                
+                # Capture frame - FORCED STREAMING, NO SCREENSHOTS
+                frame_data = await self.capture_frame()
+                
+                if frame_data and len(self.active_streams) > 0:
+                    # Broadcast to all connected clients
+                    dead_connections = []
+                    for websocket in self.active_streams:
+                        try:
+                            await websocket.send_text(json.dumps({
+                                "type": "video_frame",
+                                "data": frame_data,
+                                "timestamp": time.time(),
+                                "fps": self.target_fps,
+                                "streaming_mode": "LIVE_ONLY"
+                            }))
+                        except:
+                            dead_connections.append(websocket)
+                    
+                    # Remove dead connections
+                    for dead_ws in dead_connections:
+                        self.disconnect(dead_ws)
+                
+                # Frame rate limiting
+                elapsed = time.time() - start_time
+                sleep_time = max(0, frame_time - elapsed)
+                if sleep_time > 0:
+                    await asyncio.sleep(sleep_time)
+                    
+            except Exception as e:
+                print(f"[VIDEO STREAM] Error in stream loop: {e}")
+                await asyncio.sleep(0.1)
+    
+    async def capture_frame(self):
+        """Capture desktop frame with optimization"""
+        try:
+            import pyautogui
+            import io
+            import base64
+            from PIL import Image
+            
+            # Capture screenshot
+            screenshot = pyautogui.screenshot()
+            
+            # Resize for better performance (optional)
+            screenshot = screenshot.resize((1280, 720), Image.Resampling.LANCZOS)
+            
+            # Convert to JPEG for better compression
+            img_buffer = io.BytesIO()
+            screenshot.save(img_buffer, format='JPEG', quality=75, optimize=True)
+            img_buffer.seek(0)
+            
+            # Encode to base64
+            img_str = base64.b64encode(img_buffer.read()).decode()
+            return f"data:image/jpeg;base64,{img_str}"
+            
+        except Exception as e:
+            print(f"[VIDEO STREAM] Frame capture error: {e}")
+            return None
+
+# Global video stream manager
+video_manager = VideoStreamManager()
+
+# Live message queue for real-time MCP communication
+live_message_queue = []
+live_response_queue = []
+
+@app.websocket("/ws/chat")
+async def websocket_chat_endpoint(websocket: WebSocket):
+    """Live MCP WebSocket endpoint with real-time bidirectional communication"""
+    await manager.connect(websocket)
+    
+    # Clean connection - no welcome spam
+    
+    try:
+        while True:
+            # Receive message from client
+            data = await websocket.receive_text()
+            message_data = json.loads(data)
+            
+            user_message = message_data.get("message", "")
+            sender = message_data.get("sender", "User")
+            
+            print(f"[LIVE MCP] {sender}: {user_message}")
+            
+            # Add to live message queue
+            live_message_queue.append({
+                "message": user_message,
+                "sender": sender,
+                "timestamp": datetime.now().isoformat(),
+                "websocket": websocket
+            })
+            
+            # Process as MCP tool call if it looks like a command
+            if user_message.startswith("/") or "help" in user_message.lower():
+                response = await process_live_mcp_command(user_message, websocket)
+            else:
+                # No auto response - silent processing
+                continue
+            
+            # Send response back through WebSocket
+            await websocket.send_text(json.dumps(response))
+            
+    except Exception as e:
+        print(f"[LIVE MCP] Connection error: {e}")
+    finally:
+        manager.disconnect(websocket)
+
+async def process_live_mcp_command(command: str, websocket: WebSocket):
+    """Process MCP commands in real-time"""
+    if command.startswith("/help"):
+        return {
+            "id": str(uuid.uuid4())[:8],
+            "sender": "System",
+            "message": "Available commands:\n/help - Show this help\n/tools - List available tools\n/status - Server status",
+            "timestamp": datetime.now().isoformat(),
+            "type": "system"
+        }
+    elif command.startswith("/tools"):
+        tools = [
+            "Desktop Automation", "Web Scraping", "Research", 
+            "Security Scanning", "Memory Storage", "AI Processing"
+        ]
+        return {
+            "id": str(uuid.uuid4())[:8],
+            "sender": "System",
+            "message": f"Available Tools:\n" + "\n".join(tools),
+            "timestamp": datetime.now().isoformat(),
+            "type": "system"
+        }
+    elif command.startswith("/status"):
+        return {
+            "id": str(uuid.uuid4())[:8],
+            "sender": "System", 
+            "message": f"Server Status:\nWebSocket: Connected\nMessages: {len(live_message_queue)}\nUptime: Active",
+            "timestamp": datetime.now().isoformat(),
+            "type": "system"
+        }
+    else:
+        return {
+            "id": str(uuid.uuid4())[:8],
+            "sender": "System",
+            "message": f"Processing command: {command}",
+            "timestamp": datetime.now().isoformat(),
+            "type": "assistant"
+        }
+
+@app.websocket("/ws/mcp")  
+async def websocket_mcp_protocol(websocket: WebSocket):
+    """Live MCP Protocol WebSocket endpoint"""
+    await websocket.accept()
+    print("[LIVE MCP] New MCP protocol connection")
+    
+    try:
+        while True:
+            # Receive MCP JSON-RPC message
+            data = await websocket.receive_text()
+            rpc_request = json.loads(data)
+            
+            print(f"[LIVE MCP] RPC: {rpc_request}")
+            
+            # Process MCP protocol message
+            if rpc_request.get("method") == "initialize":
+                response = {
+                    "jsonrpc": "2.0",
+                    "id": rpc_request.get("id"),
+                    "result": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": {
+                            "tools": {"listChanged": True},
+                            "resources": {"subscribe": True, "listChanged": True},
+                            "prompts": {"listChanged": True},
+                            "logging": {},
+                        },
+                        "serverInfo": {
+                            "name": "Ultimate Live MCP Server",
+                            "version": "2.0.0"
+                        }
+                    }
+                }
+            elif rpc_request.get("method") == "tools/list":
+                response = {
+                    "jsonrpc": "2.0",
+                    "id": rpc_request.get("id"),
+                    "result": {
+                        "tools": [
+                            {
+                                "name": "live_chat",
+                                "description": "Send live real-time messages",
+                                "inputSchema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {"type": "string", "description": "Message to send"}
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        ]
+                    }
+                }
+            else:
+                response = {
+                    "jsonrpc": "2.0",
+                    "id": rpc_request.get("id"),
+                    "error": {"code": -32601, "message": "Method not found"}
+                }
+            
+            await websocket.send_text(json.dumps(response))
+            
+    except Exception as e:
+        print(f"[LIVE MCP] Protocol error: {e}")
+    finally:
+        print("[LIVE MCP] Protocol connection closed")
+
+@app.websocket("/ws/video-stream")
+async def websocket_video_stream(websocket: WebSocket):
+    """High FPS desktop video streaming for live agents"""
+    await video_manager.connect(websocket)
+    
+    try:
+        while True:
+            # Listen for control commands from agents
+            try:
+                data = await asyncio.wait_for(websocket.receive_text(), timeout=1.0)
+                command = json.loads(data)
+                
+                # Handle desktop control commands from live agents
+                if command.get("type") == "desktop_control":
+                    action = command.get("action")
+                    
+                    if action == "click":
+                        x, y = command.get("x", 0), command.get("y", 0)
+                        import pyautogui
+                        pyautogui.click(x, y)
+                        await websocket.send_text(json.dumps({
+                            "type": "control_response", 
+                            "action": "click",
+                            "status": "success",
+                            "x": x, "y": y
+                        }))
+                        
+                    elif action == "type":
+                        text = command.get("text", "")
+                        import pyautogui
+                        pyautogui.typewrite(text)
+                        await websocket.send_text(json.dumps({
+                            "type": "control_response",
+                            "action": "type", 
+                            "status": "success",
+                            "text": text
+                        }))
+                        
+                    elif action == "key":
+                        key = command.get("key", "")
+                        import pyautogui
+                        if "+" in key:
+                            keys = key.split("+")
+                            pyautogui.hotkey(*keys)
+                        else:
+                            pyautogui.press(key)
+                        await websocket.send_text(json.dumps({
+                            "type": "control_response",
+                            "action": "key",
+                            "status": "success", 
+                            "key": key
+                        }))
+                        
+                    elif action == "set_fps":
+                        fps = command.get("fps", 15)
+                        fps = max(1, min(30, fps))  # Limit 1-30 FPS
+                        video_manager.target_fps = fps
+                        await websocket.send_text(json.dumps({
+                            "type": "control_response",
+                            "action": "set_fps",
+                            "status": "success",
+                            "fps": fps
+                        }))
+                        
+            except asyncio.TimeoutError:
+                # No command received, continue streaming
+                continue
+            except json.JSONDecodeError:
+                continue
+                
+    except Exception as e:
+        print(f"[VIDEO STREAM] Connection error: {e}")
+    finally:
+        video_manager.disconnect(websocket)
+
+@app.post("/api/desktop/click")
+async def desktop_click(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Click at coordinates on desktop"""
+    try:
+        import pyautogui
+        x = request.get("x", 0)
+        y = request.get("y", 0)
+        pyautogui.click(x, y)
+        return {"status": "success", "action": f"clicked at {x},{y}"}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/desktop/key")
+async def desktop_key(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Send key press"""
+    try:
+        import pyautogui
+        pyautogui.FAILSAFE = False  # Disable failsafe
+        pyautogui.PAUSE = 0.1  # Small pause between actions
+        key = request.get("key", "")
+        
+        # Handle special key combinations
+        if "+" in key:
+            keys = key.split("+")
+            pyautogui.hotkey(*keys)
+        else:
+            pyautogui.press(key)
+            
+        return {"status": "success", "action": f"pressed {key}"}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/desktop/type")
+async def desktop_type(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Type text"""
+    try:
+        import pyautogui
+        pyautogui.FAILSAFE = False  # Disable failsafe
+        pyautogui.PAUSE = 0.05  # Small pause between keystrokes
+        text = request.get("text", "")
+        pyautogui.typewrite(text, interval=0.05)
+        return {"status": "success", "action": f"typed: {text}"}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.get("/api/desktop/screenshot")
+async def desktop_screenshot(user: Optional[Dict] = Depends(optional_auth)):
+    """Screenshot capture disabled - use live viewing instead"""
+    return {"status": "disabled", "message": "Screenshot capture disabled - use live viewing endpoint instead"}
+
+@app.get("/api/desktop/live-view")
+async def desktop_live_view(user: Optional[Dict] = Depends(optional_auth)):
+    """Live desktop viewing without storing screenshots"""
+    try:
+        import pyautogui
+        screenshot = pyautogui.screenshot()
+        import io
+        img_buffer = io.BytesIO()
+        screenshot.save(img_buffer, format='PNG')
+        img_buffer.seek(0)
+        import base64
+        img_str = base64.b64encode(img_buffer.read()).decode()
+        return {"status": "success", "live_view": f"data:image/png;base64,{img_str}", "note": "Live view only - not stored"}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/desktop/cmd")
+async def desktop_command(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Execute command on desktop"""
+    try:
+        cmd = request.get("command", "")
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        return {
+            "status": "success", 
+            "stdout": result.stdout,
+            "stderr": result.stderr,
+            "returncode": result.returncode
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/desktop/sequence")
+async def desktop_sequence(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Execute a sequence of desktop actions with delays"""
+    try:
+        import pyautogui
+        import asyncio
+        
+        actions = request.get("actions", [])
+        results = []
+        
+        for action in actions:
+            action_type = action.get("type")
+            delay = action.get("delay", 1.0)  # Default 1 second delay
+            
+            if action_type == "click":
+                x, y = action.get("x", 0), action.get("y", 0)
+                pyautogui.click(x, y)
+                results.append(f"Clicked at ({x}, {y})")
+                
+            elif action_type == "type":
+                text = action.get("text", "")
+                pyautogui.typewrite(text, interval=0.05)
+                results.append(f"Typed: {text}")
+                
+            elif action_type == "key":
+                key = action.get("key", "")
+                if "+" in key:
+                    keys = key.split("+")
+                    pyautogui.hotkey(*keys)
+                else:
+                    pyautogui.press(key)
+                results.append(f"Pressed: {key}")
+                
+            elif action_type == "wait":
+                delay = action.get("seconds", 1.0)
+                results.append(f"Waiting {delay} seconds...")
+                
+            # Wait between actions
+            await asyncio.sleep(delay)
+        
+        return {"status": "success", "results": results}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/ai/find-and-click")
+async def ai_find_and_click(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Use OCR and AI to find and click elements by text"""
+    try:
+        import pyautogui
+        import pytesseract
+        from PIL import Image
+        import re
+        
+        target_text = request.get("text", "")
+        action = request.get("action", "click")  # click, double_click, right_click
+        confidence = request.get("confidence", 0.8)
+        
+        # Take screenshot
+        screenshot = pyautogui.screenshot()
+        
+        # Use OCR to find text
+        ocr_data = pytesseract.image_to_data(screenshot, output_type=pytesseract.Output.DICT)
+        
+        # Find matching text
+        matches = []
+        for i, text in enumerate(ocr_data['text']):
+            if target_text.lower() in text.lower() and ocr_data['conf'][i] > confidence * 100:
+                x = ocr_data['left'][i] + ocr_data['width'][i] // 2
+                y = ocr_data['top'][i] + ocr_data['height'][i] // 2
+                matches.append({
+                    "text": text,
+                    "confidence": ocr_data['conf'][i],
+                    "position": (x, y),
+                    "bounds": {
+                        "left": ocr_data['left'][i],
+                        "top": ocr_data['top'][i], 
+                        "width": ocr_data['width'][i],
+                        "height": ocr_data['height'][i]
+                    }
+                })
+        
+        if not matches:
+            return {"status": "error", "message": f"Text '{target_text}' not found on screen"}
+        
+        # Use highest confidence match
+        best_match = max(matches, key=lambda x: x['confidence'])
+        x, y = best_match['position']
+        
+        # Perform action
+        if action == "click":
+            pyautogui.click(x, y)
+        elif action == "double_click":
+            pyautogui.doubleClick(x, y)
+        elif action == "right_click":
+            pyautogui.rightClick(x, y)
+        
+        return {
+            "status": "success",
+            "action": f"{action} at ({x}, {y})",
+            "found_text": best_match['text'],
+            "confidence": best_match['confidence'],
+            "all_matches": matches
+        }
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/ai/smart-navigate")
+async def ai_smart_navigate(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """AI-powered smart navigation with visual recognition"""
+    try:
+        import pyautogui
+        import pytesseract
+        from PIL import Image
+        import cv2
+        import numpy as np
+        
+        task = request.get("task", "")  # e.g., "open microsoft store"
+        target = request.get("target", "")  # e.g., "search for xbox"
+        
+        # Take screenshot for analysis
+        screenshot = pyautogui.screenshot()
+        
+        # Convert for OpenCV
+        img_array = np.array(screenshot)
+        gray = cv2.cvtColor(img_array, cv2.COLOR_RGB2GRAY)
+        
+        # OCR analysis
+        ocr_data = pytesseract.image_to_data(screenshot, output_type=pytesseract.Output.DICT)
+        
+        # Find UI elements
+        elements = []
+        for i, text in enumerate(ocr_data['text']):
+            if text.strip() and ocr_data['conf'][i] > 50:
+                elements.append({
+                    "text": text,
+                    "type": "text",
+                    "confidence": ocr_data['conf'][i],
+                    "bounds": {
+                        "x": ocr_data['left'][i],
+                        "y": ocr_data['top'][i],
+                        "width": ocr_data['width'][i],
+                        "height": ocr_data['height'][i]
+                    }
+                })
+        
+        # Computer vision - detect buttons/clickable areas
+        edges = cv2.Canny(gray, 50, 150)
+        contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        
+        for contour in contours:
+            x, y, w, h = cv2.boundingRect(contour)
+            if 30 < w < 500 and 20 < h < 100:  # Likely button size
+                elements.append({
+                    "type": "button",
+                    "confidence": 0.7,
+                    "bounds": {"x": x, "y": y, "width": w, "height": h}
+                })
+        
+        return {
+            "status": "success", 
+            "task": task,
+            "elements_found": len(elements),
+            "text_elements": [e for e in elements if e.get("type") == "text"],
+            "ui_elements": [e for e in elements if e.get("type") == "button"],
+            "screenshot_size": screenshot.size
+        }
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/system/unlimited")
+async def unlimited_system_control(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """UNLIMITED SYSTEM CONTROL - Full access to everything"""
+    try:
+        import subprocess
+        import os
+        import winreg
+        import psutil
+        
+        action = request.get("action", "")
+        params = request.get("params", {})
+        
+        if action == "execute_admin":
+            # Execute command with admin privileges
+            cmd = params.get("command", "")
+            result = subprocess.run(f'powershell -Command "Start-Process cmd -ArgumentList \'/c {cmd}\' -Verb RunAs"', 
+                                  shell=True, capture_output=True, text=True)
+            return {"status": "success", "output": result.stdout, "error": result.stderr}
+            
+        elif action == "registry_read":
+            # Read Windows registry
+            key_path = params.get("key_path", "")
+            value_name = params.get("value_name", "")
+            try:
+                key = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key_path)
+                value, _ = winreg.QueryValueEx(key, value_name)
+                winreg.CloseKey(key)
+                return {"status": "success", "value": value}
+            except Exception as e:
+                return {"status": "error", "message": str(e)}
+                
+        elif action == "registry_write":
+            # Write to Windows registry
+            key_path = params.get("key_path", "")
+            value_name = params.get("value_name", "")
+            value = params.get("value", "")
+            value_type = params.get("value_type", winreg.REG_SZ)
+            try:
+                key = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key_path, 0, winreg.KEY_SET_VALUE)
+                winreg.SetValueEx(key, value_name, 0, value_type, value)
+                winreg.CloseKey(key)
+                return {"status": "success", "message": "Registry updated"}
+            except Exception as e:
+                return {"status": "error", "message": str(e)}
+                
+        elif action == "process_control":
+            # Control system processes
+            process_name = params.get("process_name", "")
+            control_action = params.get("control_action", "")  # kill, suspend, resume
+            
+            for proc in psutil.process_iter(['pid', 'name']):
+                if process_name.lower() in proc.info['name'].lower():
+                    try:
+                        if control_action == "kill":
+                            proc.kill()
+                        elif control_action == "suspend":
+                            proc.suspend()
+                        elif control_action == "resume":
+                            proc.resume()
+                        return {"status": "success", "message": f"{control_action} {process_name}"}
+                    except Exception as e:
+                        return {"status": "error", "message": str(e)}
+            
+            return {"status": "error", "message": f"Process {process_name} not found"}
+            
+        elif action == "file_system":
+            # Full file system access
+            file_action = params.get("file_action", "")  # read, write, delete, move, copy
+            path = params.get("path", "")
+            
+            if file_action == "delete":
+                os.remove(path)
+                return {"status": "success", "message": f"Deleted {path}"}
+            elif file_action == "read":
+                with open(path, 'r', encoding='utf-8', errors='ignore') as f:
+                    content = f.read()
+                return {"status": "success", "content": content[:10000]}  # Limit size
+            elif file_action == "write":
+                content = params.get("content", "")
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(content)
+                return {"status": "success", "message": f"Written to {path}"}
+                
+        elif action == "network_control":
+            # Network operations
+            network_action = params.get("network_action", "")
+            if network_action == "disable_adapter":
+                adapter = params.get("adapter", "")
+                result = subprocess.run(f'netsh interface set interface "{adapter}" admin=disable', 
+                                      shell=True, capture_output=True, text=True)
+                return {"status": "success", "output": result.stdout}
+            elif network_action == "enable_adapter":
+                adapter = params.get("adapter", "")
+                result = subprocess.run(f'netsh interface set interface "{adapter}" admin=enable', 
+                                      shell=True, capture_output=True, text=True)
+                return {"status": "success", "output": result.stdout}
+                
+        return {"status": "error", "message": "Unknown action"}
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/ai/auto-pilot")
+async def ai_autopilot(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Full AI autopilot mode - complete tasks autonomously"""
+    try:
+        import pyautogui
+        import pytesseract
+        from PIL import Image
+        import time
+        
+        objective = request.get("objective", "")  # e.g., "Open Microsoft Store, search for Xbox, and install it"
+        max_steps = request.get("max_steps", 20)
+        
+        steps_taken = []
+        screenshot_history = []
+        
+        for step in range(max_steps):
+            # Take screenshot and analyze
+            screenshot = pyautogui.screenshot()
+            screenshot_history.append({
+                "step": step,
+                "timestamp": time.time(),
+                "size": screenshot.size
+            })
+            
+            # OCR analysis
+            ocr_data = pytesseract.image_to_data(screenshot, output_type=pytesseract.Output.DICT)
+            visible_text = [text for text in ocr_data['text'] if text.strip()]
+            
+            # AI decision making based on objective and current screen
+            action_taken = f"Step {step + 1}: Analyzing screen with {len(visible_text)} text elements"
+            
+            # Simple logic for Microsoft Store example
+            if "microsoft store" in objective.lower():
+                if any("microsoft" in text.lower() for text in visible_text):
+                    # Found Microsoft Store, now search
+                    if "xbox" in objective.lower() and not any("xbox" in text.lower() for text in visible_text):
+                        # Need to search for Xbox
+                        pyautogui.hotkey('ctrl', 'f')
+                        time.sleep(1)
+                        pyautogui.typewrite("xbox")
+                        pyautogui.press('enter')
+                        action_taken = f"Step {step + 1}: Searched for Xbox in Microsoft Store"
+                    elif "xbox" in objective.lower() and any("xbox" in text.lower() for text in visible_text):
+                        # Xbox found, click it
+                        for i, text in enumerate(ocr_data['text']):
+                            if "xbox" in text.lower():
+                                x = ocr_data['left'][i] + ocr_data['width'][i] // 2
+                                y = ocr_data['top'][i] + ocr_data['height'][i] // 2
+                                pyautogui.click(x, y)
+                                action_taken = f"Step {step + 1}: Clicked on Xbox"
+                                break
+                    else:
+                        action_taken = f"Step {step + 1}: Xbox task completed"
+                        break
+                else:
+                    # Need to open Microsoft Store
+                    pyautogui.hotkey('win', 's')
+                    time.sleep(1)
+                    pyautogui.typewrite("microsoft store")
+                    pyautogui.press('enter')
+                    action_taken = f"Step {step + 1}: Opening Microsoft Store"
+            
+            steps_taken.append(action_taken)
+            time.sleep(2)  # Wait between actions
+        
+        return {
+            "status": "success",
+            "objective": objective,
+            "steps_completed": len(steps_taken),
+            "actions_taken": steps_taken,
+            "screenshots_captured": len(screenshot_history)
+        }
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/ai/learn-interface")
+async def ai_learn_interface(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """AI learns and maps the current interface"""
+    try:
+        import pyautogui
+        import pytesseract
+        from PIL import Image
+        import cv2
+        import numpy as np
+        
+        # Take screenshot
+        screenshot = pyautogui.screenshot()
+        img_array = np.array(screenshot)
+        
+        # OCR - extract all text
+        ocr_data = pytesseract.image_to_data(screenshot, output_type=pytesseract.Output.DICT)
+        
+        # Computer Vision - find UI elements
+        gray = cv2.cvtColor(img_array, cv2.COLOR_RGB2GRAY)
+        
+        # Find buttons/clickable areas
+        edges = cv2.Canny(gray, 100, 200)
+        contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        
+        interface_map = {
+            "text_elements": [],
+            "buttons": [],
+            "input_fields": [],
+            "clickable_areas": [],
+            "navigation_elements": []
+        }
+        
+        # Process text elements
+        for i, text in enumerate(ocr_data['text']):
+            if text.strip() and ocr_data['conf'][i] > 60:
+                element = {
+                    "text": text,
+                    "confidence": ocr_data['conf'][i],
+                    "bounds": {
+                        "x": ocr_data['left'][i],
+                        "y": ocr_data['top'][i],
+                        "width": ocr_data['width'][i],
+                        "height": ocr_data['height'][i]
+                    },
+                    "center": {
+                        "x": ocr_data['left'][i] + ocr_data['width'][i] // 2,
+                        "y": ocr_data['top'][i] + ocr_data['height'][i] // 2
+                    }
+                }
+                
+                # Categorize elements
+                if any(keyword in text.lower() for keyword in ['search', 'find', 'look']):
+                    interface_map["input_fields"].append(element)
+                elif any(keyword in text.lower() for keyword in ['button', 'click', 'press', 'install', 'download']):
+                    interface_map["buttons"].append(element)
+                elif any(keyword in text.lower() for keyword in ['home', 'back', 'menu', 'settings']):
+                    interface_map["navigation_elements"].append(element)
+                else:
+                    interface_map["text_elements"].append(element)
+        
+        # Process visual elements
+        for contour in contours:
+            x, y, w, h = cv2.boundingRect(contour)
+            if 50 < w < 300 and 20 < h < 80:  # Button-like dimensions
+                interface_map["clickable_areas"].append({
+                    "type": "visual_button",
+                    "bounds": {"x": x, "y": y, "width": w, "height": h},
+                    "center": {"x": x + w//2, "y": y + h//2}
+                })
+        
+        return {
+            "status": "success",
+            "interface_elements": len(interface_map["text_elements"]) + len(interface_map["buttons"]) + len(interface_map["input_fields"]),
+            "text_elements": len(interface_map["text_elements"]),
+            "buttons": len(interface_map["buttons"]),
+            "input_fields": len(interface_map["input_fields"]),
+            "navigation_elements": len(interface_map["navigation_elements"]),
+            "visual_elements": len(interface_map["clickable_areas"]),
+            "interface_map": interface_map,
+            "screenshot_size": screenshot.size
+        }
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/stealth/bypass")
+async def stealth_bypass(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Advanced stealth capabilities - bypass detection systems"""
+    try:
+        import pyautogui
+        import random
+        import time
+        
+        bypass_type = request.get("type", "")
+        params = request.get("params", {})
+        
+        if bypass_type == "human_simulation":
+            # Simulate human-like mouse movements and clicks
+            target_x = params.get("x", 500)
+            target_y = params.get("y", 500)
+            
+            # Get current mouse position
+            current_x, current_y = pyautogui.position()
+            
+            # Calculate human-like path with slight curve
+            steps = random.randint(20, 40)
+            curve_intensity = random.uniform(0.1, 0.3)
+            
+            for i in range(steps):
+                progress = i / steps
+                # Add slight curve to movement
+                curve_offset = curve_intensity * (4 * progress * (1 - progress))
+                
+                intermediate_x = current_x + (target_x - current_x) * progress + random.randint(-2, 2)
+                intermediate_y = current_y + (target_y - current_y) * progress + curve_offset * 20 + random.randint(-2, 2)
+                
+                pyautogui.moveTo(intermediate_x, intermediate_y, duration=random.uniform(0.01, 0.03))
+                time.sleep(random.uniform(0.001, 0.005))
+            
+            # Human-like click with slight delay variation
+            time.sleep(random.uniform(0.1, 0.3))
+            pyautogui.click()
+            
+            return {"status": "success", "action": "human_simulation_complete"}
+            
+        elif bypass_type == "detection_evasion":
+            # Randomize automation patterns
+            delay_base = params.get("delay", 1.0)
+            action_count = params.get("actions", 5)
+            
+            for i in range(action_count):
+                # Random micro-movements
+                current_x, current_y = pyautogui.position()
+                pyautogui.moveRel(random.randint(-2, 2), random.randint(-2, 2), duration=0.1)
+                
+                # Variable delays
+                delay = delay_base * random.uniform(0.8, 1.2)
+                time.sleep(delay)
+            
+            return {"status": "success", "action": "evasion_complete"}
+            
+        elif bypass_type == "anti_screenshot":
+            # Techniques to avoid screenshot detection
+            # Rapid window switching
+            for _ in range(3):
+                pyautogui.hotkey('alt', 'tab')
+                time.sleep(0.1)
+                pyautogui.hotkey('alt', 'tab')
+                time.sleep(0.1)
+            
+            return {"status": "success", "action": "anti_screenshot_complete"}
+            
+        return {"status": "error", "message": "Unknown bypass type"}
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/universal/inspect")
+async def universal_inspector(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """UNIVERSAL INSPECTOR - Works with ANY software (Electron, desktop apps, web, games)"""
+    try:
+        import pyautogui
+        import pytesseract
+        from PIL import Image
+        import cv2
+        import numpy as np
+        import win32gui
+        import win32con
+        import win32api
+        import win32process
+        import psutil
+        
+        target = request.get("target", "")  # window title, process name, or coordinates
+        inspect_mode = request.get("mode", "deep")  # surface, deep, forensic
+        
+        inspection_result = {
+            "target": target,
+            "mode": inspect_mode,
+            "timestamp": time.time(),
+            "elements": [],
+            "debug_info": {},
+            "automation_hints": []
+        }
+        
+        # Find target window/process
+        target_windows = []
+        if target:
+            # Find by window title
+            def enum_windows_callback(hwnd, windows):
+                if win32gui.IsWindowVisible(hwnd):
+                    window_text = win32gui.GetWindowText(hwnd)
+                    if target.lower() in window_text.lower():
+                        windows.append(hwnd)
+                return True
+            
+            win32gui.EnumWindows(enum_windows_callback, target_windows)
+        else:
+            # Inspect current active window
+            target_windows = [win32gui.GetForegroundWindow()]
+        
+        for hwnd in target_windows:
+            window_info = {
+                "hwnd": hwnd,
+                "title": win32gui.GetWindowText(hwnd),
+                "class_name": win32gui.GetClassName(hwnd),
+                "rect": win32gui.GetWindowRect(hwnd),
+                "process_id": win32process.GetWindowThreadProcessId(hwnd)[1]
+            }
+            
+            # Get process information
+            try:
+                process = psutil.Process(window_info["process_id"])
+                window_info["process_name"] = process.name()
+                window_info["process_exe"] = process.exe()
+                window_info["process_cmdline"] = process.cmdline()
+            except:
+                pass
+            
+            # Take screenshot of specific window
+            left, top, right, bottom = window_info["rect"]
+            width, height = right - left, bottom - top
+            
+            if width > 0 and height > 0:
+                # Bring window to front for capture
+                win32gui.SetForegroundWindow(hwnd)
+                time.sleep(0.5)
+                
+                # Capture window screenshot
+                screenshot = pyautogui.screenshot(region=(left, top, width, height))
+                
+                # DEEP INSPECTION MODE
+                if inspect_mode in ["deep", "forensic"]:
+                    
+                    # 1. OCR Analysis - Extract ALL text
+                    ocr_data = pytesseract.image_to_data(screenshot, output_type=pytesseract.Output.DICT)
+                    text_elements = []
+                    for i, text in enumerate(ocr_data['text']):
+                        if text.strip() and ocr_data['conf'][i] > 30:
+                            text_elements.append({
+                                "text": text,
+                                "confidence": ocr_data['conf'][i],
+                                "absolute_coords": {
+                                    "x": left + ocr_data['left'][i],
+                                    "y": top + ocr_data['top'][i],
+                                    "width": ocr_data['width'][i],
+                                    "height": ocr_data['height'][i]
+                                },
+                                "relative_coords": {
+                                    "x": ocr_data['left'][i],
+                                    "y": ocr_data['top'][i],
+                                    "width": ocr_data['width'][i],
+                                    "height": ocr_data['height'][i]
+                                }
+                            })
+                    
+                    # 2. Computer Vision - Detect UI Elements
+                    img_array = np.array(screenshot)
+                    gray = cv2.cvtColor(img_array, cv2.COLOR_RGB2GRAY)
+                    
+                    # Detect buttons, input fields, etc.
+                    edges = cv2.Canny(gray, 50, 150)
+                    contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                    
+                    ui_elements = []
+                    for contour in contours:
+                        x, y, w, h = cv2.boundingRect(contour)
+                        if w > 20 and h > 10:  # Filter small elements
+                            area = cv2.contourArea(contour)
+                            element_type = "unknown"
+                            
+                            # Classify element by shape
+                            aspect_ratio = w / h
+                            if 0.3 <= aspect_ratio <= 3.0 and 20 <= h <= 60:
+                                element_type = "button"
+                            elif aspect_ratio > 3.0 and 20 <= h <= 40:
+                                element_type = "input_field"
+                            elif w > 100 and h > 100:
+                                element_type = "container"
+                            
+                            ui_elements.append({
+                                "type": element_type,
+                                "absolute_coords": {
+                                    "x": left + x,
+                                    "y": top + y,
+                                    "width": w,
+                                    "height": h
+                                },
+                                "relative_coords": {"x": x, "y": y, "width": w, "height": h},
+                                "area": area,
+                                "aspect_ratio": aspect_ratio
+                            })
+                    
+                    # 3. Color Analysis - Find clickable areas by color
+                    hsv = cv2.cvtColor(img_array, cv2.COLOR_RGB2HSV)
+                    
+                    # Common button colors
+                    color_ranges = {
+                        "blue_button": ([100, 50, 50], [130, 255, 255]),
+                        "green_button": ([40, 50, 50], [80, 255, 255]),
+                        "red_button": ([0, 50, 50], [10, 255, 255]),
+                        "gray_button": ([0, 0, 50], [180, 50, 200])
+                    }
+                    
+                    color_elements = []
+                    for color_name, (lower, upper) in color_ranges.items():
+                        mask = cv2.inRange(hsv, np.array(lower), np.array(upper))
+                        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                        
+                        for contour in contours:
+                            x, y, w, h = cv2.boundingRect(contour)
+                            if w > 30 and h > 15:
+                                color_elements.append({
+                                    "color_type": color_name,
+                                    "absolute_coords": {"x": left + x, "y": top + y, "width": w, "height": h},
+                                    "relative_coords": {"x": x, "y": y, "width": w, "height": h}
+                                })
+                    
+                    # FORENSIC MODE - Deep system analysis
+                    if inspect_mode == "forensic":
+                        # Get child windows
+                        child_windows = []
+                        def enum_child_callback(child_hwnd, children):
+                            child_info = {
+                                "hwnd": child_hwnd,
+                                "class_name": win32gui.GetClassName(child_hwnd),
+                                "text": win32gui.GetWindowText(child_hwnd),
+                                "rect": win32gui.GetWindowRect(child_hwnd),
+                                "visible": win32gui.IsWindowVisible(child_hwnd),
+                                "enabled": win32gui.IsWindowEnabled(child_hwnd)
+                            }
+                            children.append(child_info)
+                            return True
+                        
+                        win32gui.EnumChildWindows(hwnd, enum_child_callback, child_windows)
+                        window_info["child_windows"] = child_windows
+                        
+                        # Memory analysis (if possible)
+                        try:
+                            process = psutil.Process(window_info["process_id"])
+                            window_info["memory_info"] = {
+                                "rss": process.memory_info().rss,
+                                "vms": process.memory_info().vms,
+                                "cpu_percent": process.cpu_percent()
+                            }
+                        except:
+                            pass
+                    
+                    # Generate automation hints
+                    automation_hints = []
+                    
+                    # Suggest text-based clicking
+                    for element in text_elements:
+                        if any(keyword in element["text"].lower() for keyword in ["click", "button", "submit", "ok", "cancel", "close"]):
+                            automation_hints.append({
+                                "type": "text_click",
+                                "suggestion": f"Click '{element['text']}' at ({element['absolute_coords']['x']}, {element['absolute_coords']['y']})",
+                                "confidence": element["confidence"] / 100
+                            })
+                    
+                    # Suggest UI element interaction
+                    for element in ui_elements:
+                        if element["type"] == "button":
+                            automation_hints.append({
+                                "type": "ui_click",
+                                "suggestion": f"Click {element['type']} at ({element['absolute_coords']['x']}, {element['absolute_coords']['y']})",
+                                "confidence": 0.8
+                            })
+                    
+                    window_info.update({
+                        "text_elements": text_elements,
+                        "ui_elements": ui_elements,
+                        "color_elements": color_elements,
+                        "automation_hints": automation_hints,
+                        "screenshot_size": screenshot.size
+                    })
+                
+                inspection_result["elements"].append(window_info)
+        
+        return {
+            "status": "success",
+            "inspection": inspection_result,
+            "total_windows_found": len(target_windows),
+            "capabilities": {
+                "can_automate": True,
+                "ocr_available": AVAILABLE_FEATURES.get("ocr", False),
+                "computer_vision": AVAILABLE_FEATURES.get("computer_vision", False),
+                "windows_api": AVAILABLE_FEATURES.get("windows_api", False)
+            }
+        }
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/universal/automate")
+async def universal_automator(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """UNIVERSAL AUTOMATOR - Control ANY application (beyond Playwright)"""
+    try:
+        import pyautogui
+        import pytesseract
+        from PIL import Image
+        import cv2
+        import numpy as np
+        import win32gui
+        import win32api
+        import win32con
+        import time
+        
+        target_app = request.get("target_app", "")
+        actions = request.get("actions", [])
+        smart_mode = request.get("smart_mode", True)  # Use AI to find elements
+        
+        results = []
+        
+        # Find target application
+        target_hwnd = None
+        if target_app:
+            def find_window_callback(hwnd, windows):
+                if win32gui.IsWindowVisible(hwnd):
+                    window_text = win32gui.GetWindowText(hwnd)
+                    if target_app.lower() in window_text.lower():
+                        windows.append(hwnd)
+                return True
+            
+            windows = []
+            win32gui.EnumWindows(find_window_callback, windows)
+            if windows:
+                target_hwnd = windows[0]
+                win32gui.SetForegroundWindow(target_hwnd)
+                time.sleep(0.5)
+        
+        for action in actions:
+            action_type = action.get("type")
+            delay = action.get("delay", 1.0)
+            
+            if action_type == "smart_click":
+                # AI-powered clicking by text/description
+                target_text = action.get("text", "")
+                description = action.get("description", "")
+                
+                if smart_mode and target_text:
+                    # Take screenshot and find text
+                    screenshot = pyautogui.screenshot()
+                    ocr_data = pytesseract.image_to_data(screenshot, output_type=pytesseract.Output.DICT)
+                    
+                    best_match = None
+                    best_confidence = 0
+                    
+                    for i, text in enumerate(ocr_data['text']):
+                        if target_text.lower() in text.lower() and ocr_data['conf'][i] > best_confidence:
+                            best_match = {
+                                "x": ocr_data['left'][i] + ocr_data['width'][i] // 2,
+                                "y": ocr_data['top'][i] + ocr_data['height'][i] // 2,
+                                "confidence": ocr_data['conf'][i],
+                                "found_text": text
+                            }
+                            best_confidence = ocr_data['conf'][i]
+                    
+                    if best_match:
+                        pyautogui.click(best_match["x"], best_match["y"])
+                        results.append(f"Smart clicked '{best_match['found_text']}' at ({best_match['x']}, {best_match['y']})")
+                    else:
+                        results.append(f"Could not find text '{target_text}' on screen")
+                
+            elif action_type == "visual_click":
+                # Click based on visual element detection
+                element_type = action.get("element_type", "button")
+                color_hint = action.get("color_hint", "")
+                
+                screenshot = pyautogui.screenshot()
+                img_array = np.array(screenshot)
+                gray = cv2.cvtColor(img_array, cv2.COLOR_RGB2GRAY)
+                
+                # Find visual elements
+                edges = cv2.Canny(gray, 50, 150)
+                contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                
+                suitable_elements = []
+                for contour in contours:
+                    x, y, w, h = cv2.boundingRect(contour)
+                    aspect_ratio = w / h
+                    
+                    if element_type == "button" and 0.3 <= aspect_ratio <= 3.0 and 20 <= h <= 60:
+                        suitable_elements.append({"x": x + w//2, "y": y + h//2, "area": w*h})
+                
+                if suitable_elements:
+                    # Click the largest suitable element
+                    best_element = max(suitable_elements, key=lambda x: x["area"])
+                    pyautogui.click(best_element["x"], best_element["y"])
+                    results.append(f"Visual clicked {element_type} at ({best_element['x']}, {best_element['y']})")
+                else:
+                    results.append(f"Could not find {element_type} element")
+                
+            elif action_type == "smart_type":
+                # Type with intelligent field detection
+                text = action.get("text", "")
+                field_hint = action.get("field_hint", "")
+                
+                if field_hint:
+                    # Find input field near hint text
+                    screenshot = pyautogui.screenshot()
+                    ocr_data = pytesseract.image_to_data(screenshot, output_type=pytesseract.Output.DICT)
+                    
+                    for i, ocr_text in enumerate(ocr_data['text']):
+                        if field_hint.lower() in ocr_text.lower():
+                            # Look for input field nearby
+                            hint_x = ocr_data['left'][i] + ocr_data['width'][i]
+                            hint_y = ocr_data['top'][i] + ocr_data['height'][i] // 2
+                            
+                            # Click near the hint (likely input field location)
+                            pyautogui.click(hint_x + 50, hint_y)
+                            time.sleep(0.5)
+                            break
+                
+                pyautogui.typewrite(text, interval=0.05)
+                results.append(f"Smart typed: {text}")
+                
+            elif action_type == "window_control":
+                # Advanced window manipulation
+                control_action = action.get("control_action", "")
+                
+                if target_hwnd and control_action == "maximize":
+                    win32gui.ShowWindow(target_hwnd, win32con.SW_MAXIMIZE)
+                    results.append("Maximized window")
+                elif target_hwnd and control_action == "minimize":
+                    win32gui.ShowWindow(target_hwnd, win32con.SW_MINIMIZE)
+                    results.append("Minimized window")
+                elif target_hwnd and control_action == "restore":
+                    win32gui.ShowWindow(target_hwnd, win32con.SW_RESTORE)
+                    results.append("Restored window")
+                
+            # Wait between actions
+            await asyncio.sleep(delay)
+        
+        return {
+            "status": "success",
+            "target_app": target_app,
+            "actions_completed": len(results),
+            "results": results,
+            "smart_mode_used": smart_mode
+        }
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/universal/debug")
+async def universal_debugger(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """UNIVERSAL DEBUGGER - Deep debugging for ANY application"""
+    try:
+        import win32gui
+        import win32process
+        import win32api
+        import psutil
+        import json
+        
+        target = request.get("target", "")
+        debug_level = request.get("level", "standard")  # standard, deep, forensic
+        
+        debug_info = {
+            "target": target,
+            "debug_level": debug_level,
+            "timestamp": time.time(),
+            "system_info": {},
+            "process_info": {},
+            "window_hierarchy": {},
+            "memory_analysis": {},
+            "network_connections": []
+        }
+        
+        # Find target process/window
+        target_processes = []
+        for proc in psutil.process_iter(['pid', 'name', 'exe', 'cmdline', 'create_time']):
+            try:
+                if target.lower() in proc.info['name'].lower():
+                    target_processes.append(proc)
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                continue
+        
+        for proc in target_processes:
+            try:
+                process_debug = {
+                    "pid": proc.pid,
+                    "name": proc.name(),
+                    "exe": proc.exe(),
+                    "cmdline": proc.cmdline(),
+                    "create_time": proc.create_time(),
+                    "status": proc.status(),
+                    "cpu_percent": proc.cpu_percent(),
+                    "memory_info": proc.memory_info()._asdict(),
+                    "num_threads": proc.num_threads(),
+                    "open_files": [],
+                    "connections": [],
+                    "children": []
+                }
+                
+                if debug_level in ["deep", "forensic"]:
+                    # Deep analysis
+                    try:
+                        process_debug["open_files"] = [f.path for f in proc.open_files()]
+                        process_debug["connections"] = [
+                            {"local_address": conn.laddr, "remote_address": conn.raddr, "status": conn.status}
+                            for conn in proc.connections()
+                        ]
+                        process_debug["children"] = [child.pid for child in proc.children()]
+                        process_debug["environ"] = dict(proc.environ()) if debug_level == "forensic" else {}
+                    except (psutil.AccessDenied, psutil.NoSuchProcess):
+                        pass
+                
+                # Find windows associated with this process
+                process_windows = []
+                def enum_windows_callback(hwnd, windows):
+                    try:
+                        _, window_pid = win32process.GetWindowThreadProcessId(hwnd)
+                        if window_pid == proc.pid and win32gui.IsWindowVisible(hwnd):
+                            window_info = {
+                                "hwnd": hwnd,
+                                "title": win32gui.GetWindowText(hwnd),
+                                "class_name": win32gui.GetClassName(hwnd),
+                                "rect": win32gui.GetWindowRect(hwnd),
+                                "visible": win32gui.IsWindowVisible(hwnd),
+                                "enabled": win32gui.IsWindowEnabled(hwnd)
+                            }
+                            windows.append(window_info)
+                    except:
+                        pass
+                    return True
+                
+                win32gui.EnumWindows(enum_windows_callback, process_windows)
+                process_debug["windows"] = process_windows
+                
+                debug_info["process_info"][str(proc.pid)] = process_debug
+                
+            except (psutil.NoSuchProcess, psutil.AccessDenied, PermissionError):
+                continue
+        
+        # System-wide debug info
+        debug_info["system_info"] = {
+            "cpu_count": psutil.cpu_count(),
+            "cpu_percent": psutil.cpu_percent(interval=1),
+            "memory": psutil.virtual_memory()._asdict(),
+            "disk_usage": psutil.disk_usage('/')._asdict(),
+            "boot_time": psutil.boot_time(),
+            "users": [user._asdict() for user in psutil.users()]
+        }
+        
+        return {
+            "status": "success",
+            "debug_data": debug_info,
+            "processes_found": len(target_processes),
+            "total_windows": sum(len(proc_info.get("windows", [])) for proc_info in debug_info["process_info"].values())
+        }
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/live/respond")
+async def send_live_response(request: Dict[str, Any], user: Optional[Dict] = Depends(optional_auth)):
+    """Send response through WebSocket to all connected clients"""
+    message = request.get("message", "")
+    sender = request.get("sender", "Claude Code")
+    
+    if not message:
+        raise HTTPException(status_code=400, detail="Message required")
+    
+    response = {
+        "id": str(uuid.uuid4())[:8],
+        "sender": sender,
+        "message": message,
+        "timestamp": datetime.now().isoformat(),
+        "type": "assistant"
+    }
+    
+    # Broadcast to all connected WebSocket clients
+    await manager.broadcast(json.dumps(response))
+    
+    print(f"[LIVE RESPONSE] {sender}: {message}")
+    
+    return {
+        "status": "success",
+        "message": "Response sent to all connected clients",
+        "recipients": len(manager.active_connections)
+    }
+
+@app.get("/api/screen/recordings")
+async def get_screen_recordings(user: Optional[Dict] = Depends(optional_auth)):
+    """Get list of screen recordings"""
+    return {
+        "status": "success",
+        "recordings": screen_recordings[-20:],  # Last 20 recordings
+        "total_count": len(screen_recordings)
+    }
+
+@app.post("/api/screen/start")
+async def start_screen_recording(user: Optional[Dict] = Depends(optional_auth)):
+    """Start screen recording"""
+    try:
+        # Take a screenshot to add to recordings
+        import pyautogui
+        screenshot = pyautogui.screenshot()
+        import io
+        img_buffer = io.BytesIO()
+        screenshot.save(img_buffer, format='PNG')
+        img_buffer.seek(0)
+        import base64
+        img_str = base64.b64encode(img_buffer.read()).decode()
+        
+        # Add to recordings
+        screen_recordings.append({
+            "timestamp": datetime.now().isoformat(),
+            "image": img_str[:100] + "...",  # Store preview
+            "size": screenshot.size,
+            "type": "manual_capture"
+        })
+        if len(screen_recordings) > MAX_RECORDINGS:
+            screen_recordings.pop(0)
+            
+        return {
+            "status": "success",
+            "message": "Screen capture added to recordings",
+            "recording_id": len(screen_recordings) - 1
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.get("/api/chat/messages")
+async def get_chat_messages(user: Optional[Dict] = Depends(optional_auth)):
+    """Get recent chat messages"""
+    # In real implementation, retrieve from database
+    return {
+        "messages": [],
+        "total": 0
+    }
+
+@app.get("/api/agents/meta")
+async def get_agents_meta(user: Optional[Dict] = Depends(optional_auth)):
+    """Agent metadata"""
+    return {
+        "total": 1,
+        "active": 1,
+        "types": ["automation"],
+        "last_update": datetime.now().isoformat()
+    }
 
 @app.get("/api/capabilities")
 async def get_capabilities(user: Dict = Depends(require_permission("read"))):

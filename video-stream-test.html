@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Desktop Stream Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #000;
+            color: #00ff00;
+            font-family: monospace;
+        }
+        
+        #video-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        #desktop-stream {
+            border: 2px solid #00ff00;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        button {
+            background: #001100;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: monospace;
+        }
+        
+        button:hover {
+            background: #003300;
+        }
+        
+        .status {
+            padding: 10px;
+            border: 1px solid #00ff00;
+            background: #001100;
+            min-height: 100px;
+            width: 100%;
+            max-width: 800px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+        
+        input {
+            background: #001100;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 5px 10px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🤖 Live Desktop Control Stream</h1>
+    <div id="video-container">
+        <img id="desktop-stream" alt="Desktop Stream" style="display: none;">
+        
+        <div class="controls">
+            <button onclick="connect()">🔗 Connect Stream</button>
+            <button onclick="disconnect()">❌ Disconnect</button>
+            <input type="number" id="fps-input" min="1" max="30" value="15" placeholder="FPS">
+            <button onclick="setFPS()">⚡ Set FPS</button>
+        </div>
+        
+        <div class="controls">
+            <button onclick="sendClick(100, 100)">🖱️ Test Click</button>
+            <input type="text" id="type-input" placeholder="Type text here">
+            <button onclick="sendType()">⌨️ Type</button>
+            <input type="text" id="key-input" placeholder="key or key+combo">
+            <button onclick="sendKey()">🔑 Send Key</button>
+        </div>
+        
+        <div class="status" id="status">
+            <div>💾 LIVE STREAM ONLY - NO SCREENSHOTS STORED</div>
+            <div>🎥 Status: Disconnected</div>
+            <div>📊 FPS: 0</div>
+            <div>📡 Frames: 0</div>
+            <div>⏱️ Latency: 0ms</div>
+        </div>
+    </div>
+
+    <script>
+        let ws = null;
+        let frameCount = 0;
+        let lastFrameTime = 0;
+        let connected = false;
+        
+        const status = document.getElementById('status');
+        const desktopStream = document.getElementById('desktop-stream');
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            status.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            status.scrollTop = status.scrollHeight;
+        }
+        
+        function connect() {
+            if (connected) {
+                log('⚠️ Already connected');
+                return;
+            }
+            
+            ws = new WebSocket('ws://localhost:8888/ws/video-stream');
+            
+            ws.onopen = function() {
+                connected = true;
+                log('✅ Connected to live desktop stream');
+                desktopStream.style.display = 'block';
+            };
+            
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                
+                if (data.type === 'video_frame') {
+                    frameCount++;
+                    const now = Date.now();
+                    const latency = now - (data.timestamp * 1000);
+                    
+                    // Update video stream
+                    desktopStream.src = data.data;
+                    
+                    // Update stats every 30 frames
+                    if (frameCount % 30 === 0) {
+                        updateStats(data.fps, latency);
+                    }
+                    
+                } else if (data.type === 'control_response') {
+                    log(`🎮 Control: ${data.action} - ${data.status}`);
+                }
+            };
+            
+            ws.onclose = function() {
+                connected = false;
+                desktopStream.style.display = 'none';
+                log('❌ Disconnected from stream');
+                updateStats(0, 0);
+            };
+            
+            ws.onerror = function(error) {
+                log('💥 Connection error: ' + error);
+            };
+        }
+        
+        function disconnect() {
+            if (ws) {
+                ws.close();
+            }
+        }
+        
+        function updateStats(fps, latency) {
+            const statusDiv = document.getElementById('status');
+            const lines = statusDiv.innerHTML.split('\n');
+            const newStatus = `
+                <div>💾 LIVE STREAM ONLY - NO SCREENSHOTS STORED</div>
+                <div>🎥 Status: ${connected ? 'Connected' : 'Disconnected'}</div>
+                <div>📊 FPS: ${fps}</div>
+                <div>📡 Frames: ${frameCount}</div>
+                <div>⏱️ Latency: ${Math.round(latency)}ms</div>
+            `;
+            
+            // Keep log messages but update stats
+            const logLines = lines.slice(5);
+            statusDiv.innerHTML = newStatus + logLines.join('\n');
+        }
+        
+        function sendClick(x, y) {
+            if (!connected) {
+                log('⚠️ Not connected');
+                return;
+            }
+            
+            ws.send(JSON.stringify({
+                type: 'desktop_control',
+                action: 'click',
+                x: x,
+                y: y
+            }));
+        }
+        
+        function sendType() {
+            const text = document.getElementById('type-input').value;
+            if (!text || !connected) return;
+            
+            ws.send(JSON.stringify({
+                type: 'desktop_control',
+                action: 'type',
+                text: text
+            }));
+            
+            document.getElementById('type-input').value = '';
+        }
+        
+        function sendKey() {
+            const key = document.getElementById('key-input').value;
+            if (!key || !connected) return;
+            
+            ws.send(JSON.stringify({
+                type: 'desktop_control',
+                action: 'key',
+                key: key
+            }));
+            
+            document.getElementById('key-input').value = '';
+        }
+        
+        function setFPS() {
+            const fps = document.getElementById('fps-input').value;
+            if (!connected) return;
+            
+            ws.send(JSON.stringify({
+                type: 'desktop_control',
+                action: 'set_fps',
+                fps: parseInt(fps)
+            }));
+        }
+        
+        // Click on stream to control desktop
+        desktopStream.addEventListener('click', function(e) {
+            if (!connected) return;
+            
+            const rect = desktopStream.getBoundingClientRect();
+            const scaleX = 1280 / rect.width;  // Assuming 1280x720 stream
+            const scaleY = 720 / rect.height;
+            
+            const x = Math.round((e.clientX - rect.left) * scaleX);
+            const y = Math.round((e.clientY - rect.top) * scaleY);
+            
+            sendClick(x, y);
+            log(`🖱️ Clicked at (${x}, ${y})`);
+        });
+    </script>
+</body>
+</html>
