@@ -1,0 +1,50 @@
+{
+  "actions": [
+    {
+      "type": "key",
+      "key": "win+s",
+      "delay": 2.0
+    },
+    {
+      "type": "type", 
+      "text": "microsoft store",
+      "delay": 1.0
+    },
+    {
+      "type": "key",
+      "key": "enter", 
+      "delay": 4.0
+    },
+    {
+      "type": "key",
+      "key": "ctrl+f",
+      "delay": 2.0
+    },
+    {
+      "type": "type",
+      "text": "xbox",
+      "delay": 1.0  
+    },
+    {
+      "type": "key",
+      "key": "enter",
+      "delay": 3.0
+    },
+    {
+      "type": "click",
+      "x": 640,
+      "y": 400,
+      "delay": 3.0
+    },
+    {
+      "type": "key", 
+      "key": "win+down",
+      "delay": 2.0
+    },
+    {
+      "type": "key",
+      "key": "win+e",
+      "delay": 1.0
+    }
+  ]
+}

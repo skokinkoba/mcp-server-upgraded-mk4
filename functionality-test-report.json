@@ -1,0 +1,16 @@
+{
+  "timestamp": "2025-09-06T08:47:31.141Z",
+  "totalIssues": 3,
+  "totalFixes": 3,
+  "issues": [
+    "Server Connection: API Capabilities endpoint returning 403",
+    "MCP Tools: No tools loaded in grid",
+    "MCP Tools: loadAvailableTools() not populating tools"
+  ],
+  "fixes": [
+    "Server Connection: Fix API Capabilities endpoint to return 200 OK",
+    "MCP Tools: Load available MCP tools into grid",
+    "MCP Tools: Fix loadAvailableTools() to properly fetch and display tools"
+  ],
+  "status": "NEEDS_FIXES"
+}

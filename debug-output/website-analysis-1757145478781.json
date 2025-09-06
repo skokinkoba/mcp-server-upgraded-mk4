@@ -1,0 +1,483 @@
+{
+  "targetUrl": "https://www.aitmpl.com/",
+  "overallScore": 79,
+  "agentScores": {
+    "Security Auditor": 60,
+    "Performance Profiler": 100,
+    "Code Reviewer": 85,
+    "Accessibility Auditor": 70,
+    "SEO Analyzer": 70,
+    "Mobile Responsiveness Tester": 90,
+    "UX/UI Analyzer": 85,
+    "Debugger": 70
+  },
+  "criticalIssues": [
+    {
+      "agent": "Code Reviewer",
+      "issue": "Heading Structure: Missing H1 tag"
+    },
+    {
+      "agent": "Accessibility Auditor",
+      "issue": "Form Accessibility: 1 form inputs missing labels"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "issue": "SEO Critical: Missing H1 tag"
+    },
+    {
+      "agent": "UX/UI Analyzer",
+      "issue": "Navigation: No clear main navigation found"
+    },
+    {
+      "agent": "Debugger",
+      "issue": "Console Errors: 3 errors found"
+    }
+  ],
+  "recommendations": [
+    {
+      "agent": "Security Auditor",
+      "recommendation": "Add strict-transport-security security header: HSTS header protects against downgrade attacks"
+    },
+    {
+      "agent": "Security Auditor",
+      "recommendation": "Add content-security-policy security header: CSP header prevents XSS and injection attacks"
+    },
+    {
+      "agent": "Security Auditor",
+      "recommendation": "Add referrer-policy security header: Referrer policy controls referrer information"
+    },
+    {
+      "agent": "Security Auditor",
+      "recommendation": "Implement Content Security Policy (CSP)"
+    },
+    {
+      "agent": "Security Auditor",
+      "recommendation": "Add security headers for enhanced protection"
+    },
+    {
+      "agent": "Security Auditor",
+      "recommendation": "Regular security audits and vulnerability scanning"
+    },
+    {
+      "agent": "Performance Profiler",
+      "recommendation": "Implement image optimization and lazy loading"
+    },
+    {
+      "agent": "Performance Profiler",
+      "recommendation": "Use CDN for faster content delivery"
+    },
+    {
+      "agent": "Performance Profiler",
+      "recommendation": "Enable browser caching for static resources"
+    },
+    {
+      "agent": "Code Reviewer",
+      "recommendation": "Page Title: Consider shorter title (currently 92 characters)"
+    },
+    {
+      "agent": "Code Reviewer",
+      "recommendation": "Validate HTML markup using W3C validator"
+    },
+    {
+      "agent": "Code Reviewer",
+      "recommendation": "Minify CSS and JavaScript files"
+    },
+    {
+      "agent": "Code Reviewer",
+      "recommendation": "Use semantic HTML elements for better structure"
+    },
+    {
+      "agent": "Accessibility Auditor",
+      "recommendation": "Fix heading hierarchy issues for better screen reader navigation"
+    },
+    {
+      "agent": "Accessibility Auditor",
+      "recommendation": "Conduct accessibility audit with screen reader testing"
+    },
+    {
+      "agent": "Accessibility Auditor",
+      "recommendation": "Implement WCAG 2.1 AA compliance standards"
+    },
+    {
+      "agent": "Accessibility Auditor",
+      "recommendation": "Add skip links for keyboard navigation"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "recommendation": "Title Tag: Optimize length (currently 92 chars, ideal 30-60)"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "recommendation": "Meta Description: Optimize length (currently 224 chars, ideal 120-160)"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "recommendation": "Twitter Cards: Consider adding Twitter Card meta tags (0/4 found)"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "recommendation": "Optimize page loading speed for better search rankings"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "recommendation": "Create XML sitemap and submit to search engines"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "recommendation": "Implement internal linking strategy"
+    },
+    {
+      "agent": "Mobile Responsiveness Tester",
+      "recommendation": "Mobile: 108 elements have text smaller than 12px"
+    },
+    {
+      "agent": "Mobile Responsiveness Tester",
+      "recommendation": "Mobile: Test and improve touch interaction responsiveness"
+    },
+    {
+      "agent": "Mobile Responsiveness Tester",
+      "recommendation": "Test on various real devices for comprehensive mobile experience"
+    },
+    {
+      "agent": "Mobile Responsiveness Tester",
+      "recommendation": "Ensure touch targets are at least 44px for better usability"
+    },
+    {
+      "agent": "Mobile Responsiveness Tester",
+      "recommendation": "Optimize images and content for different screen densities"
+    },
+    {
+      "agent": "UX/UI Analyzer",
+      "recommendation": "Accessibility: Add skip links for better keyboard navigation"
+    },
+    {
+      "agent": "UX/UI Analyzer",
+      "recommendation": "Conduct user testing sessions for usability insights"
+    },
+    {
+      "agent": "UX/UI Analyzer",
+      "recommendation": "Implement consistent design patterns across all pages"
+    },
+    {
+      "agent": "UX/UI Analyzer",
+      "recommendation": "Add loading states and feedback for user actions"
+    },
+    {
+      "agent": "Debugger",
+      "recommendation": "Broken Links: Fix 1 broken links"
+    },
+    {
+      "agent": "Debugger",
+      "recommendation": "Performance: 1 resources loading slowly (>2s)"
+    },
+    {
+      "agent": "Debugger",
+      "recommendation": "Implement error logging and monitoring"
+    },
+    {
+      "agent": "Debugger",
+      "recommendation": "Set up automated testing for link validation"
+    },
+    {
+      "agent": "Debugger",
+      "recommendation": "Add error boundaries and graceful error handling"
+    }
+  ],
+  "strengths": [
+    {
+      "agent": "Security Auditor",
+      "strength": "SSL/TLS: Properly secured with HTTPS"
+    },
+    {
+      "agent": "Security Auditor",
+      "strength": "Security Header: Frame options prevent clickjacking"
+    },
+    {
+      "agent": "Security Auditor",
+      "strength": "Security Header: Content type options prevent MIME sniffing"
+    },
+    {
+      "agent": "Security Auditor",
+      "strength": "Mixed Content: No insecure resources detected"
+    },
+    {
+      "agent": "Performance Profiler",
+      "strength": "Desktop Performance: Fast load time (921ms)"
+    },
+    {
+      "agent": "Performance Profiler",
+      "strength": "Mobile Performance: Good load time (942ms)"
+    },
+    {
+      "agent": "Code Reviewer",
+      "strength": "HTML Structure: Valid HTML5 doctype declared"
+    },
+    {
+      "agent": "Code Reviewer",
+      "strength": "HTML Structure: Language attribute set to \"en\""
+    },
+    {
+      "agent": "Code Reviewer",
+      "strength": "Meta Tags: Character encoding properly set"
+    },
+    {
+      "agent": "Code Reviewer",
+      "strength": "Meta Tags: Viewport meta tag found for mobile optimization"
+    },
+    {
+      "agent": "Code Reviewer",
+      "strength": "Image Accessibility: All images have alt attributes"
+    },
+    {
+      "agent": "Accessibility Auditor",
+      "strength": "Image Accessibility: All images have alt attributes"
+    },
+    {
+      "agent": "Accessibility Auditor",
+      "strength": "Semantic Structure: Main landmark found"
+    },
+    {
+      "agent": "Accessibility Auditor",
+      "strength": "Keyboard Navigation: Tab navigation working"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "strength": "Open Graph: 4/4 essential OG tags implemented"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "strength": "Structured Data: JSON-LD structured data found"
+    },
+    {
+      "agent": "SEO Analyzer",
+      "strength": "Canonical URL: Canonical link tag found"
+    },
+    {
+      "agent": "Mobile Responsiveness Tester",
+      "strength": "Mobile: Viewport meta tag properly configured"
+    },
+    {
+      "agent": "Mobile Responsiveness Tester",
+      "strength": "Mobile: No horizontal scrolling required"
+    },
+    {
+      "agent": "Mobile Responsiveness Tester",
+      "strength": "Mobile: 141 touch-friendly interactive elements found"
+    },
+    {
+      "agent": "UX/UI Analyzer",
+      "strength": "Interactive Design: 119 buttons for user actions"
+    },
+    {
+      "agent": "UX/UI Analyzer",
+      "strength": "Visual Stability: Low layout shift during page load"
+    },
+    {
+      "agent": "Debugger",
+      "strength": "Network: All resources loaded successfully"
+    }
+  ],
+  "timestamp": 1757145446384,
+  "analysisDate": "2025-09-06T07:57:26.384Z",
+  "agentReviews": {
+    "Security Auditor": {
+      "agent": "Security Auditor",
+      "specialty": "Security vulnerabilities, SSL, headers, privacy",
+      "score": 60,
+      "findings": [],
+      "recommendations": [
+        "Add strict-transport-security security header: HSTS header protects against downgrade attacks",
+        "Add content-security-policy security header: CSP header prevents XSS and injection attacks",
+        "Add referrer-policy security header: Referrer policy controls referrer information",
+        "Implement Content Security Policy (CSP)",
+        "Add security headers for enhanced protection",
+        "Regular security audits and vulnerability scanning"
+      ],
+      "criticalIssues": [],
+      "strengths": [
+        "SSL/TLS: Properly secured with HTTPS",
+        "Security Header: Frame options prevent clickjacking",
+        "Security Header: Content type options prevent MIME sniffing",
+        "Mixed Content: No insecure resources detected"
+      ],
+      "testResults": []
+    },
+    "Performance Profiler": {
+      "agent": "Performance Profiler",
+      "specialty": "Load times, resource optimization, caching",
+      "score": 100,
+      "findings": [
+        "Desktop load time: 921ms",
+        "Mobile load time: 942ms",
+        "Total resources loaded: 23"
+      ],
+      "recommendations": [
+        "Implement image optimization and lazy loading",
+        "Use CDN for faster content delivery",
+        "Enable browser caching for static resources"
+      ],
+      "criticalIssues": [],
+      "strengths": [
+        "Desktop Performance: Fast load time (921ms)",
+        "Mobile Performance: Good load time (942ms)"
+      ],
+      "testResults": []
+    },
+    "Code Reviewer": {
+      "agent": "Code Reviewer",
+      "specialty": "HTML/CSS/JS quality, best practices, standards",
+      "score": 85,
+      "findings": [
+        "HTML Analysis: 0 H1, 1 H2, 64 H3 headings",
+        "Images: 3 total, 3 with alt text",
+        "External resources: 10 scripts, 5 stylesheets"
+      ],
+      "recommendations": [
+        "Page Title: Consider shorter title (currently 92 characters)",
+        "Validate HTML markup using W3C validator",
+        "Minify CSS and JavaScript files",
+        "Use semantic HTML elements for better structure"
+      ],
+      "criticalIssues": [
+        "Heading Structure: Missing H1 tag"
+      ],
+      "strengths": [
+        "HTML Structure: Valid HTML5 doctype declared",
+        "HTML Structure: Language attribute set to \"en\"",
+        "Meta Tags: Character encoding properly set",
+        "Meta Tags: Viewport meta tag found for mobile optimization",
+        "Image Accessibility: All images have alt attributes"
+      ],
+      "testResults": []
+    },
+    "Accessibility Auditor": {
+      "agent": "Accessibility Auditor",
+      "specialty": "WCAG compliance, screen reader compatibility, keyboard navigation",
+      "score": 70,
+      "findings": [
+        "Focusable elements: 138",
+        "ARIA labels: 0",
+        "Semantic landmarks: 3"
+      ],
+      "recommendations": [
+        "Fix heading hierarchy issues for better screen reader navigation",
+        "Conduct accessibility audit with screen reader testing",
+        "Implement WCAG 2.1 AA compliance standards",
+        "Add skip links for keyboard navigation"
+      ],
+      "criticalIssues": [
+        "Form Accessibility: 1 form inputs missing labels"
+      ],
+      "strengths": [
+        "Image Accessibility: All images have alt attributes",
+        "Semantic Structure: Main landmark found",
+        "Keyboard Navigation: Tab navigation working"
+      ],
+      "testResults": []
+    },
+    "SEO Analyzer": {
+      "agent": "SEO Analyzer",
+      "specialty": "Meta tags, structure, indexability, performance",
+      "score": 70,
+      "findings": [
+        "Title: \"Claude Code Templates - Supercharge Your AI-Powered Development with Anthropic's Claude Code\" (92 chars)",
+        "Meta Description: 224 characters",
+        "Headings: 70 total, 0 H1 tags",
+        "Links: 0 internal, 7 external"
+      ],
+      "recommendations": [
+        "Title Tag: Optimize length (currently 92 chars, ideal 30-60)",
+        "Meta Description: Optimize length (currently 224 chars, ideal 120-160)",
+        "Twitter Cards: Consider adding Twitter Card meta tags (0/4 found)",
+        "Optimize page loading speed for better search rankings",
+        "Create XML sitemap and submit to search engines",
+        "Implement internal linking strategy"
+      ],
+      "criticalIssues": [
+        "SEO Critical: Missing H1 tag"
+      ],
+      "strengths": [
+        "Open Graph: 4/4 essential OG tags implemented",
+        "Structured Data: JSON-LD structured data found",
+        "Canonical URL: Canonical link tag found"
+      ],
+      "testResults": []
+    },
+    "Mobile Responsiveness Tester": {
+      "agent": "Mobile Responsiveness Tester",
+      "specialty": "Mobile design, touch interactions, viewport optimization",
+      "score": 90,
+      "findings": [
+        "Responsive Design: Desktop (1920px), Tablet (768px), Mobile (375px)",
+        "Touch Targets: 141 interactive elements on mobile"
+      ],
+      "recommendations": [
+        "Mobile: 108 elements have text smaller than 12px",
+        "Mobile: Test and improve touch interaction responsiveness",
+        "Test on various real devices for comprehensive mobile experience",
+        "Ensure touch targets are at least 44px for better usability",
+        "Optimize images and content for different screen densities"
+      ],
+      "criticalIssues": [],
+      "strengths": [
+        "Mobile: Viewport meta tag properly configured",
+        "Mobile: No horizontal scrolling required",
+        "Mobile: 141 touch-friendly interactive elements found"
+      ],
+      "testResults": []
+    },
+    "UX/UI Analyzer": {
+      "agent": "UX/UI Analyzer",
+      "specialty": "User experience, interface design, usability",
+      "score": 85,
+      "findings": [
+        "Navigation: 18 links, main nav: No",
+        "Interactive Elements: 119 buttons, 0 dropdowns",
+        "Content: 45 paragraphs, 3 images"
+      ],
+      "recommendations": [
+        "Accessibility: Add skip links for better keyboard navigation",
+        "Conduct user testing sessions for usability insights",
+        "Implement consistent design patterns across all pages",
+        "Add loading states and feedback for user actions"
+      ],
+      "criticalIssues": [
+        "Navigation: No clear main navigation found"
+      ],
+      "strengths": [
+        "Interactive Design: 119 buttons for user actions",
+        "Visual Stability: Low layout shift during page load"
+      ],
+      "testResults": []
+    },
+    "Debugger": {
+      "agent": "Debugger",
+      "specialty": "Error detection, console issues, broken links",
+      "score": 70,
+      "findings": [
+        "Console Error: [desktopPage] Failed to load resource: the server responded with a status of 400 ()",
+        "Console Error: [mobilePage] Failed to load resource: the server responded with a status of 400 ()",
+        "Console Error: [tabletPage] Failed to load resource: the server responded with a status of 400 ()",
+        "Console Errors: 3",
+        "Network Errors: 0",
+        "Resources: 41 total, 1 slow",
+        "Links Tested: 18/18"
+      ],
+      "recommendations": [
+        "Broken Links: Fix 1 broken links",
+        "Performance: 1 resources loading slowly (>2s)",
+        "Implement error logging and monitoring",
+        "Set up automated testing for link validation",
+        "Add error boundaries and graceful error handling"
+      ],
+      "criticalIssues": [
+        "Console Errors: 3 errors found"
+      ],
+      "strengths": [
+        "Network: All resources loaded successfully"
+      ],
+      "testResults": []
+    }
+  },
+  "generatedAt": "2025-09-06T07:57:58.781Z"
+}

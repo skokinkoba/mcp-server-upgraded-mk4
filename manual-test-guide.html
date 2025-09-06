@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Web Interface - Manual Testing Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 { color: #333; }
+        .test-section {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .checklist input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        .priority-high { border-left: 4px solid #dc3545; }
+        .priority-medium { border-left: 4px solid #ffc107; }
+        .priority-low { border-left: 4px solid #28a745; }
+        .status-pass { color: #28a745; font-weight: bold; }
+        .status-fail { color: #dc3545; font-weight: bold; }
+        .status-warn { color: #ffc107; font-weight: bold; }
+        .iframe-container {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .test-controls {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover { background: #0056b3; }
+        .btn-success { background: #28a745; }
+        .btn-danger { background: #dc3545; }
+        .btn-warning { background: #ffc107; color: #212529; }
+        .error-log {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        .results-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .result-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+        .result-card.pass { border-color: #28a745; }
+        .result-card.fail { border-color: #dc3545; }
+        .result-card.warn { border-color: #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Ultimate MCP Server - Manual Testing Guide</h1>
+        <p><strong>Target URL:</strong> <a href="http://localhost:8888" target="_blank">http://localhost:8888</a></p>
+        <p><strong>Testing Focus:</strong> Post-layout consolidation debugging and verification</p>
+
+        <!-- Quick Test Interface -->
+        <div class="test-section priority-high">
+            <h2>🚀 Quick Test Interface</h2>
+            <div class="test-controls">
+                <button class="btn" onclick="openTestWindow()">Open MCP Server in New Window</button>
+                <button class="btn btn-success" onclick="runConsoleCheck()">Check Console Errors</button>
+                <button class="btn btn-warning" onclick="clearResults()">Clear Results</button>
+            </div>
+            
+            <div class="iframe-container" id="testFrame" style="display: none;">
+                <iframe id="mcpFrame" src=""></iframe>
+            </div>
+            
+            <div class="error-log" id="errorLog">Console output will appear here...</div>
+        </div>
+
+        <!-- Test Results Summary -->
+        <div class="results-summary" id="resultsSummary">
+            <div class="result-card" id="navigationResult">
+                <h3>Navigation</h3>
+                <div class="status" id="navStatus">Not Tested</div>
+            </div>
+            <div class="result-card" id="layoutResult">
+                <h3>Layout</h3>
+                <div class="status" id="layoutStatus">Not Tested</div>
+            </div>
+            <div class="result-card" id="authResult">
+                <h3>Authentication</h3>
+                <div class="status" id="authStatus">Not Tested</div>
+            </div>
+            <div class="result-card" id="mcpResult">
+                <h3>MCP Content</h3>
+                <div class="status" id="mcpStatus">Not Tested</div>
+            </div>
+        </div>
+
+        <!-- Detailed Test Checklists -->
+        <div class="test-section priority-high">
+            <h2>🎯 Priority 1: Navigation Testing</h2>
+            <p><strong>Objective:</strong> Verify all tabs switch correctly and show appropriate content</p>
+            
+            <ul class="checklist">
+                <li><input type="checkbox" id="nav-mcp"> Click MCP tab - Shows comprehensive MCP control center</li>
+                <li><input type="checkbox" id="nav-auth"> Click AUTH tab - Shows authentication & connections panel</li>
+                <li><input type="checkbox" id="nav-tools"> Click TOOLS tab - Shows interactive tool playground</li>
+                <li><input type="checkbox" id="nav-monitor"> Click MONITOR tab - Shows real-time monitoring</li>
+                <li><input type="checkbox" id="nav-revenue"> Click REVENUE tab - Shows business dashboard</li>
+                <li><input type="checkbox" id="nav-strategy"> Click STRATEGY tab - Shows strategic AI planning</li>
+                <li><input type="checkbox" id="nav-market"> Click MARKET tab - Shows market intelligence</li>
+                <li><input type="checkbox" id="nav-unique"> Verify only one panel visible at a time</li>
+                <li><input type="checkbox" id="nav-title"> Panel titles update correctly in header</li>
+                <li><input type="checkbox" id="nav-icons"> Icons load properly (no broken Lucide icons)</li>
+            </ul>
+            <button class="btn btn-success" onclick="updateTestResult('navigation')">Mark Navigation Tests Complete</button>
+        </div>
+
+        <div class="test-section priority-medium">
+            <h2>🏗️ Priority 2: Layout Verification</h2>
+            <p><strong>Objective:</strong> Confirm layout consolidation fixes are working</p>
+            
+            <ul class="checklist">
+                <li><input type="checkbox" id="layout-mcp"> MCP tab shows consolidated content (not scattered)</li>
+                <li><input type="checkbox" id="layout-overlap"> No overlapping panels visible</li>
+                <li><input type="checkbox" id="layout-dashboard"> Old dashboard panel is hidden</li>
+                <li><input type="checkbox" id="layout-responsive"> Layout works on different screen sizes</li>
+                <li><input type="checkbox" id="layout-smooth"> Panel transitions are smooth</li>
+                <li><input type="checkbox" id="layout-console"> No CSS layout warnings in console</li>
+            </ul>
+            <button class="btn btn-success" onclick="updateTestResult('layout')">Mark Layout Tests Complete</button>
+        </div>
+
+        <div class="test-section priority-medium">
+            <h2>🔐 Priority 3: Authentication Panel</h2>
+            <p><strong>Objective:</strong> Verify authentication panel has all required sections</p>
+            
+            <ul class="checklist">
+                <li><input type="checkbox" id="auth-panel"> Authentication panel loads correctly</li>
+                <li><input type="checkbox" id="auth-overview"> Connection overview section is visible</li>
+                <li><input type="checkbox" id="auth-header"> Connections header displays properly</li>
+                <li><input type="checkbox" id="auth-status"> Connection status indicators work</li>
+                <li><input type="checkbox" id="auth-interactive"> Interactive elements respond correctly</li>
+            </ul>
+            <button class="btn btn-success" onclick="updateTestResult('auth')">Mark Auth Tests Complete</button>
+        </div>
+
+        <div class="test-section priority-low">
+            <h2>⚡ Priority 4: MCP Content Verification</h2>
+            <p><strong>Objective:</strong> Verify MCP panel has comprehensive content</p>
+            
+            <ul class="checklist">
+                <li><input type="checkbox" id="mcp-overview"> MCP overview section present</li>
+                <li><input type="checkbox" id="mcp-container"> MCP container structure correct</li>
+                <li><input type="checkbox" id="mcp-tools"> Tools section visible</li>
+                <li><input type="checkbox" id="mcp-content"> Sufficient content displayed (not empty)</li>
+                <li><input type="checkbox" id="mcp-functional"> Interactive elements work</li>
+            </ul>
+            <button class="btn btn-success" onclick="updateTestResult('mcp')">Mark MCP Tests Complete</button>
+        </div>
+
+        <!-- JavaScript Error Monitoring -->
+        <div class="test-section priority-high">
+            <h2>💻 JavaScript Error Monitoring</h2>
+            <p><strong>Monitor browser console for these potential errors:</strong></p>
+            <ul>
+                <li>Panel switching errors</li>
+                <li>Lucide icon rendering issues</li>
+                <li>CSS layout warnings</li>
+                <li>Network request failures</li>
+                <li>Undefined function calls</li>
+            </ul>
+            
+            <div class="test-controls">
+                <button class="btn" onclick="checkConsoleErrors()">Check Console Now</button>
+                <button class="btn btn-danger" onclick="simulateError()">Simulate Error (Test)</button>
+            </div>
+        </div>
+
+        <!-- Known Issues Reference -->
+        <div class="test-section priority-low">
+            <h2>📋 Known Issues Reference</h2>
+            <h3>Expected Issues (Low Priority)</h3>
+            <ul>
+                <li>Some duplicate CSS classes (cosmetic only)</li>
+                <li>Missing server-status section in MCP panel (optional)</li>
+                <li>Missing capabilities-section in MCP panel (optional)</li>
+            </ul>
+            
+            <h3>Issues That Should Be Fixed</h3>
+            <ul>
+                <li>❌ Multiple panels visible simultaneously</li>
+                <li>❌ Navigation not switching panels</li>
+                <li>❌ JavaScript errors in console</li>
+                <li>❌ Broken or missing icons</li>
+                <li>❌ Empty panels with no content</li>
+            </ul>
+        </div>
+
+        <!-- Final Results -->
+        <div class="test-section priority-high">
+            <h2>📊 Testing Results Summary</h2>
+            <div id="finalResults">
+                <p>Complete the tests above to generate a summary report.</p>
+            </div>
+            <button class="btn btn-success" onclick="generateFinalReport()">Generate Final Report</button>
+        </div>
+    </div>
+
+    <script>
+        let testResults = {
+            navigation: null,
+            layout: null,
+            auth: null,
+            mcp: null
+        };
+
+        let consoleErrors = [];
+
+        function openTestWindow() {
+            window.open('http://localhost:8888', 'mcpTest', 'width=1200,height=800');
+            logToConsole('Opened MCP Server in new window for testing');
+        }
+
+        function runConsoleCheck() {
+            // This is a simulation - in real testing, manually check browser console
+            logToConsole('=== CONSOLE CHECK ===');
+            logToConsole('Please manually check the browser console for:');
+            logToConsole('1. JavaScript errors (red text)');
+            logToConsole('2. CSS warnings (yellow text)');
+            logToConsole('3. Network failures (red network requests)');
+            logToConsole('4. Uncaught exceptions');
+            logToConsole('=====================');
+        }
+
+        function checkConsoleErrors() {
+            logToConsole('Manual console check initiated at ' + new Date().toLocaleTimeString());
+            logToConsole('Remember to check the browser DevTools Console tab');
+        }
+
+        function simulateError() {
+            // This will create a test error in console
+            try {
+                throw new Error('Test error for console monitoring');
+            } catch (e) {
+                console.error('Simulated error:', e);
+                logToConsole('Simulated error created - check browser console');
+            }
+        }
+
+        function updateTestResult(category) {
+            const checkboxes = document.querySelectorAll(`input[id^="${category}-"]`);
+            const completed = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const total = checkboxes.length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            let status = 'fail';
+            if (percentage === 100) status = 'pass';
+            else if (percentage >= 70) status = 'warn';
+            
+            testResults[category] = { completed, total, percentage, status };
+            
+            const resultCard = document.getElementById(category + 'Result');
+            const statusDiv = document.getElementById(category.slice(0, 3) + 'Status');
+            
+            resultCard.className = `result-card ${status}`;
+            statusDiv.textContent = `${completed}/${total} (${percentage}%)`;
+            statusDiv.className = `status status-${status}`;
+            
+            logToConsole(`${category.toUpperCase()} tests: ${completed}/${total} completed (${percentage}%)`);
+        }
+
+        function generateFinalReport() {
+            let report = '=== FINAL TESTING REPORT ===\\n';
+            report += `Generated: ${new Date().toLocaleString()}\\n\\n`;
+            
+            let allPassed = true;
+            let totalTests = 0;
+            let completedTests = 0;
+            
+            for (const [category, result] of Object.entries(testResults)) {
+                if (result) {
+                    totalTests += result.total;
+                    completedTests += result.completed;
+                    report += `${category.toUpperCase()}: ${result.completed}/${result.total} (${result.percentage}%) - ${result.status.toUpperCase()}\\n`;
+                    if (result.status !== 'pass') allPassed = false;
+                } else {
+                    report += `${category.toUpperCase()}: NOT TESTED\\n`;
+                    allPassed = false;
+                }
+            }
+            
+            report += '\\n';
+            report += `OVERALL: ${completedTests}/${totalTests} tests completed\\n`;
+            report += `STATUS: ${allPassed ? 'ALL TESTS PASSED' : 'SOME ISSUES FOUND'}\\n`;
+            
+            if (allPassed) {
+                report += '\\n✅ Web interface is ready for production use!';
+            } else {
+                report += '\\n⚠️ Address failed tests before production deployment.';
+            }
+            
+            document.getElementById('finalResults').innerHTML = `<pre>${report}</pre>`;
+            logToConsole(report);
+        }
+
+        function logToConsole(message) {
+            const errorLog = document.getElementById('errorLog');
+            const timestamp = new Date().toLocaleTimeString();
+            errorLog.textContent += `[${timestamp}] ${message}\\n`;
+            errorLog.scrollTop = errorLog.scrollHeight;
+        }
+
+        function clearResults() {
+            document.getElementById('errorLog').textContent = 'Console cleared...\\n';
+            testResults = { navigation: null, layout: null, auth: null, mcp: null };
+            
+            // Reset result cards
+            ['navigation', 'layout', 'auth', 'mcp'].forEach(category => {
+                const resultCard = document.getElementById(category + 'Result');
+                const statusDiv = document.getElementById(category.slice(0, 3) + 'Status');
+                resultCard.className = 'result-card';
+                statusDiv.textContent = 'Not Tested';
+                statusDiv.className = 'status';
+            });
+            
+            // Uncheck all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            
+            document.getElementById('finalResults').innerHTML = '<p>Complete the tests above to generate a summary report.</p>';
+        }
+
+        // Initialize
+        logToConsole('Manual testing guide loaded. Ready to begin testing.');
+        logToConsole('Target: http://localhost:8888');
+    </script>
+</body>
+</html>

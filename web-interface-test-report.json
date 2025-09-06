@@ -1,0 +1,47 @@
+{
+  "timestamp": "2025-09-06T08:16:47.841Z",
+  "summary": {
+    "successful_checks": 24,
+    "errors_found": 4,
+    "console_errors": 5
+  },
+  "results": [
+    "✅ Page loads successfully (HTTP 200)",
+    "✅ Page title: \"Ultimate Automation MCP Server v2.0\"",
+    "✅ Main content container found",
+    "✅ Found navigation tabs: MCP, AUTH, TOOLS, MONITOR, REVENUE, STRATEGY, MARKET",
+    "✅ All expected navigation tabs are present",
+    "✅ Tab \"\n                \n                MCP\n            \" responds to clicks",
+    "✅ Tab \"\n                \n                AUTH\n            \" responds to clicks",
+    "✅ Tab \"\n                \n                TOOLS\n            \" responds to clicks",
+    "✅ Tab \"\n                \n                MONITOR\n            \" responds to clicks",
+    "✅ Tab \"\n                \n                REVENUE\n            \" responds to clicks",
+    "✅ Tab \"\n                \n                STRATEGY\n            \" responds to clicks",
+    "✅ Tab \"\n                \n                MARKET\n            \" responds to clicks",
+    "❌ Console errors found (4)",
+    "✅ Found 1 content panels",
+    "ℹ️ 1 panels currently visible",
+    "✅ Health API endpoint working",
+    "ℹ️ Server status: ok",
+    "✅ Capabilities API endpoint working",
+    "✅ Authentication elements found: 10 input[type=\"password\"] elements, 1 .auth elements, 1 button[type=\"submit\"] elements",
+    "✅ Authentication form found",
+    "✅ Password input field working",
+    "✅ Tools elements found: 11 textarea elements",
+    "✅ Monitoring elements found: 7 .metric",
+    "✅ 1 monitoring elements updated dynamically"
+  ],
+  "errors": [
+    "Console Error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Console Error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Console Error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Console Error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "console_errors": [
+    "Console Error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Console Error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Console Error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Console Error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Console Error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -56,7 +56,12 @@
       "Bash(npm test)",
       "Bash(start http://localhost:8888)",
       "Bash(timeout:*)",
-      "Read(//c/Users/User/Downloads/**)"
+      "Read(//c/Users/User/Downloads/**)",
+      "Bash(where:*)",
+      "Read(//c/mk44/ai-dev-team-system/**)",
+      "Bash(start http://localhost:8888/video-stream-test.html)",
+      "Bash(build_cpp_core.bat)",
+      "Bash(winget install:*)"
     ],
     "deny": [],
     "ask": []

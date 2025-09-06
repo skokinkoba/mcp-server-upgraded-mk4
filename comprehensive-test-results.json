@@ -1,0 +1,48 @@
+{
+  "test_results": {
+    "server_health": {
+      "main_health": true,
+      "beast_health": true
+    },
+    "memory_system": {
+      "store": true,
+      "retrieve": true
+    },
+    "ai_intelligence": {
+      "ai_response": true,
+      "analysis_quality": true
+    },
+    "desktop_automation": {
+      "automation": false
+    },
+    "websocket_streaming": {
+      "websocket": true
+    },
+    "security_features": {
+      "security_scan": false,
+      "vulnerability_detection": false
+    },
+    "file_operations": {
+      "file_operations": false
+    },
+    "web_interface": {
+      "web_ui": true,
+      "video_ui": false
+    },
+    "mcp_protocol": {
+      "capabilities": false,
+      "protocol_compliance": false
+    },
+    "performance": {
+      "avg_response_time": 2.0161789655685425,
+      "performance_good": false
+    }
+  },
+  "summary": {
+    "total_tests": 17,
+    "passed": 9,
+    "failed": 8,
+    "success_rate": 52.94117647058824
+  },
+  "timestamp": 1757163640.8238592
+}
